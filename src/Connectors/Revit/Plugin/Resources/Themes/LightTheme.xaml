@@ -1,0 +1,33 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="/Modularis.Revit.Mcp;component/Resources/Styles/Colors.xaml" />
+        <ResourceDictionary Source="/Modularis.Revit.Mcp;component/Resources/Styles/Typography.xaml" />
+        <ResourceDictionary Source="/Modularis.Revit.Mcp;component/Resources/Styles/Borders.xaml" />
+        <ResourceDictionary Source="/Modularis.Revit.Mcp;component/Resources/Styles/Icons.xaml" />
+        <ResourceDictionary Source="/Modularis.Revit.Mcp;component/Resources/Styles/Shadows.xaml" />
+        <ResourceDictionary Source="/Modularis.Revit.Mcp;component/Resources/Styles/Buttons.xaml" />
+        <ResourceDictionary Source="/Modularis.Revit.Mcp;component/Resources/Styles/Dialogs.xaml" />
+        <ResourceDictionary Source="/Modularis.Revit.Mcp;component/Resources/Styles/ContextMenus.xaml" />
+        <ResourceDictionary Source="/Modularis.Revit.Mcp;component/Resources/Styles/TextBoxes.xaml" />
+        <ResourceDictionary Source="/Modularis.Revit.Mcp;component/Resources/Styles/Inputs.xaml" />
+        <ResourceDictionary Source="/Modularis.Revit.Mcp;component/Resources/Styles/ComboBoxes.xaml" />
+        <ResourceDictionary Source="/Modularis.Revit.Mcp;component/Resources/Styles/CheckBoxes.xaml" />
+        <ResourceDictionary Source="/Modularis.Revit.Mcp;component/Resources/Styles/RadioButtons.xaml" />
+        <ResourceDictionary Source="/Modularis.Revit.Mcp;component/Resources/Styles/ScrollBars.xaml" />
+        <ResourceDictionary Source="/Modularis.Revit.Mcp;component/Resources/Styles/ListBoxes.xaml" />
+        <ResourceDictionary Source="/Modularis.Revit.Mcp;component/Resources/Styles/ListViews.xaml" />
+        <ResourceDictionary Source="/Modularis.Revit.Mcp;component/Resources/Styles/ToggleButtons.xaml" />
+        <ResourceDictionary Source="/Modularis.Revit.Mcp;component/Resources/Styles/Tabs.xaml" />
+        <ResourceDictionary Source="/Modularis.Revit.Mcp;component/Resources/Styles/WizardNavigation.xaml" />
+        <ResourceDictionary Source="/Modularis.Revit.Mcp;component/Resources/Styles/TreeView.xaml" />
+        <ResourceDictionary Source="/Modularis.Revit.Mcp;component/Resources/Styles/TreeView2.xaml" />
+        <ResourceDictionary Source="/Modularis.Revit.Mcp;component/Resources/Styles/DataGrid.xaml" />
+        <ResourceDictionary Source="/Modularis.Revit.Mcp;component/Resources/Styles/DataGridType2.xaml" />
+        <ResourceDictionary Source="/Modularis.Revit.Mcp;component/Resources/Styles/DataGridFigmaCompact.xaml" />
+        <ResourceDictionary Source="/Modularis.Revit.Mcp;component/Resources/Styles/Footer.xaml" />
+        <ResourceDictionary Source="/Modularis.Revit.Mcp;component/Resources/Styles/TitleBar.xaml" />
+        <ResourceDictionary Source="/Modularis.Revit.Mcp;component/Resources/Styles/Windows.xaml" />
+        <ResourceDictionary Source="/Modularis.Revit.Mcp;component/Resources/Localization/Strings.en.xaml" />
+    </ResourceDictionary.MergedDictionaries>
+</ResourceDictionary>

@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    Modularis Revit Agent çekirdeği: Revit'ten bağımsız. Claude Code ve Codex programlarını alt süreç olarak
+    çalıştırır, akış çıktılarını AgentEvent'lere çevirir. Revit API ya da WPF'e bağımlılığı yoktur.
+  -->
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+    <RootNamespace>Modularis.Revit.Agent</RootNamespace>
+    <AssemblyName>Modularis.Revit.Agent.Core</AssemblyName>
+  </PropertyGroup>
+</Project>

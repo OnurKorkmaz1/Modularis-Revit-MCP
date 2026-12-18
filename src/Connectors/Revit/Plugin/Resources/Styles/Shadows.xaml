@@ -1,0 +1,18 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <DropShadowEffect
+        x:Key="Shadow.1"
+        BlurRadius="3"
+        Direction="270"
+        Opacity="0.08"
+        ShadowDepth="1"
+        Color="#000000" />
+
+    <DropShadowEffect
+        x:Key="Shadow.2"
+        BlurRadius="12"
+        Direction="270"
+        Opacity="0.12"
+        ShadowDepth="4"
+        Color="#000000" />
+</ResourceDictionary>

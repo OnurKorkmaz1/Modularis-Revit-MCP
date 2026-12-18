@@ -1,0 +1,255 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:shell="clr-namespace:System.Windows;assembly=PresentationFramework">
+
+    <SolidColorBrush x:Key="Brush.Dialog.Background" Color="#FFFFFFFF" />
+    <SolidColorBrush x:Key="Brush.Dialog.Border" Color="#FFCED5D9" />
+    <SolidColorBrush x:Key="Brush.Dialog.TitleBar.Background" Color="#FFF4F6F7" />
+    <SolidColorBrush x:Key="Brush.Dialog.AppIcon.Background" Color="#FF3B6F8F" />
+    <SolidColorBrush x:Key="Brush.Dialog.AppIcon.Foreground" Color="#FFFFFFFF" />
+    <SolidColorBrush x:Key="Brush.Dialog.Title.Foreground" Color="#FF263238" />
+    <SolidColorBrush x:Key="Brush.Dialog.Close.Foreground" Color="#FF687780" />
+    <SolidColorBrush x:Key="Brush.Dialog.Label.Foreground" Color="#FF263238" />
+    <SolidColorBrush x:Key="Brush.Dialog.Input.Background" Color="#FFFFFFFF" />
+    <SolidColorBrush x:Key="Brush.Dialog.Input.Border" Color="#FFCED5D9" />
+    <SolidColorBrush x:Key="Brush.Dialog.Input.Border.Focus" Color="#FF3B6F8F" />
+    <SolidColorBrush x:Key="Brush.Dialog.Input.Foreground" Color="#FF263238" />
+    <SolidColorBrush x:Key="Brush.Dialog.Btn.Primary.Bg" Color="#FF3B6F8F" />
+    <SolidColorBrush x:Key="Brush.Dialog.Btn.Primary.Fg" Color="#FFFFFFFF" />
+    <SolidColorBrush x:Key="Brush.Dialog.Btn.Secondary.Bg" Color="#FFFFFFFF" />
+    <SolidColorBrush x:Key="Brush.Dialog.Btn.Secondary.Fg" Color="#FF263238" />
+    <SolidColorBrush x:Key="Brush.Dialog.Btn.Secondary.Border" Color="#FFCED5D9" />
+
+    <Style x:Key="Style.Dialog.CloseButton" TargetType="Button">
+        <Setter Property="Width" Value="28" />
+        <Setter Property="Height" Value="28" />
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Border x:Name="Bg" Background="Transparent" CornerRadius="4">
+                        <Path x:Name="Icon"
+                              HorizontalAlignment="Center"
+                              VerticalAlignment="Center"
+                              Data="M4,4 L11,11 M11,4 L4,11"
+                              Stroke="{StaticResource Brush.Dialog.Close.Foreground}"
+                              StrokeStartLineCap="Round"
+                              StrokeEndLineCap="Round"
+                              StrokeThickness="1.5" />
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="Bg" Property="Background" Value="#1A263238" />
+                            <Setter TargetName="Icon" Property="Stroke" Value="#FF263238" />
+                        </Trigger>
+                        <Trigger Property="IsPressed" Value="True">
+                            <Setter TargetName="Bg" Property="Background" Value="#33263238" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style x:Key="Style.Dialog.FormInput" TargetType="Window">
+        <Setter Property="Width" Value="400" />
+        <Setter Property="SizeToContent" Value="Height" />
+        <Setter Property="ResizeMode" Value="NoResize" />
+        <Setter Property="WindowStyle" Value="None" />
+        <Setter Property="AllowsTransparency" Value="True" />
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="FontFamily" Value="{DynamicResource Font.Primary}" />
+        <Setter Property="TextOptions.TextFormattingMode" Value="Ideal" />
+        <Setter Property="TextOptions.TextRenderingMode" Value="Auto" />
+        <Setter Property="UseLayoutRounding" Value="True" />
+        <Setter Property="SnapsToDevicePixels" Value="True" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Window">
+                    <Border Padding="12">
+                        <Border.Effect>
+                            <DropShadowEffect BlurRadius="12"
+                                              Color="#000000"
+                                              Direction="270"
+                                              Opacity="0.15"
+                                              ShadowDepth="4" />
+                        </Border.Effect>
+                        <Border Background="{StaticResource Brush.Dialog.Background}"
+                                BorderBrush="{StaticResource Brush.Dialog.Border}"
+                                BorderThickness="1"
+                                CornerRadius="6">
+                            <Grid>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="36" />
+                                    <RowDefinition Height="*" />
+                                    <RowDefinition Height="Auto" />
+                                </Grid.RowDefinitions>
+
+                                <Border Grid.Row="0"
+                                        Background="{StaticResource Brush.Dialog.TitleBar.Background}"
+                                        CornerRadius="6,6,0,0">
+                                    <Grid Margin="12,0">
+                                        <StackPanel HorizontalAlignment="Left"
+                                                    VerticalAlignment="Center"
+                                                    Orientation="Horizontal">
+                                            <Border Width="14"
+                                                    Height="14"
+                                                    VerticalAlignment="Center"
+                                                    Background="{StaticResource Brush.Dialog.AppIcon.Background}"
+                                                    CornerRadius="3">
+                                                <TextBlock HorizontalAlignment="Center"
+                                                           VerticalAlignment="Center"
+                                                           FontFamily="{DynamicResource Font.Primary}"
+                                                           FontSize="9"
+                                                           FontWeight="Bold"
+                                                           Foreground="{StaticResource Brush.Dialog.AppIcon.Foreground}"
+                                                           Text="R" />
+                                            </Border>
+                                            <TextBlock Margin="8,0,0,0"
+                                                       VerticalAlignment="Center"
+                                                       FontFamily="{DynamicResource Font.Primary}"
+                                                       FontSize="13"
+                                                       FontWeight="SemiBold"
+                                                       Foreground="{StaticResource Brush.Dialog.Title.Foreground}"
+                                                       Text="{TemplateBinding Title}" />
+                                        </StackPanel>
+
+                                        <Button HorizontalAlignment="Right"
+                                                VerticalAlignment="Center"
+                                                Command="{x:Static shell:SystemCommands.CloseWindowCommand}"
+                                                CommandTarget="{Binding RelativeSource={RelativeSource TemplatedParent}}"
+                                                Style="{StaticResource Style.Dialog.CloseButton}" />
+                                    </Grid>
+                                </Border>
+
+                                <ContentPresenter Grid.Row="1" />
+                                <ContentPresenter Grid.Row="2" ContentSource="Tag" />
+                            </Grid>
+                        </Border>
+                    </Border>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style x:Key="Style.Dialog.FieldLabel" TargetType="TextBlock">
+        <Setter Property="FontFamily" Value="{DynamicResource Font.Primary}" />
+        <Setter Property="FontSize" Value="12" />
+        <Setter Property="FontWeight" Value="Regular" />
+        <Setter Property="Foreground" Value="{StaticResource Brush.Dialog.Label.Foreground}" />
+    </Style>
+
+    <Style x:Key="Style.Dialog.TextBox" TargetType="TextBox">
+        <Setter Property="Height" Value="32" />
+        <Setter Property="FontFamily" Value="{DynamicResource Font.Primary}" />
+        <Setter Property="FontSize" Value="12" />
+        <Setter Property="FontWeight" Value="Regular" />
+        <Setter Property="Foreground" Value="{StaticResource Brush.Dialog.Input.Foreground}" />
+        <Setter Property="Background" Value="{StaticResource Brush.Dialog.Input.Background}" />
+        <Setter Property="BorderBrush" Value="{StaticResource Brush.Dialog.Input.Border}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="Padding" Value="8,0" />
+        <Setter Property="VerticalContentAlignment" Value="Center" />
+        <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+        <Setter Property="CaretBrush" Value="{StaticResource Brush.Dialog.Input.Border.Focus}" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="TextBox">
+                    <Border x:Name="Bd"
+                            Background="{TemplateBinding Background}"
+                            BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="{TemplateBinding BorderThickness}"
+                            CornerRadius="3">
+                        <ScrollViewer x:Name="PART_ContentHost"
+                                      Margin="{TemplateBinding Padding}"
+                                      VerticalAlignment="{TemplateBinding VerticalContentAlignment}" />
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsFocused" Value="True">
+                            <Setter TargetName="Bd" Property="BorderBrush" Value="{StaticResource Brush.Dialog.Input.Border.Focus}" />
+                            <Setter TargetName="Bd" Property="BorderThickness" Value="2" />
+                        </Trigger>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="Bd" Property="BorderBrush" Value="{StaticResource Brush.Dialog.Input.Border.Focus}" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style x:Key="Style.Dialog.Button.Primary" TargetType="Button">
+        <Setter Property="Width" Value="80" />
+        <Setter Property="Height" Value="32" />
+        <Setter Property="FontFamily" Value="{DynamicResource Font.Primary}" />
+        <Setter Property="FontSize" Value="11" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="Foreground" Value="{StaticResource Brush.Dialog.Btn.Primary.Fg}" />
+        <Setter Property="Background" Value="{StaticResource Brush.Dialog.Btn.Primary.Bg}" />
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Border x:Name="Bd" Background="{TemplateBinding Background}" CornerRadius="4">
+                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="Bd" Property="Background" Value="#FF2D5870" />
+                        </Trigger>
+                        <Trigger Property="IsPressed" Value="True">
+                            <Setter TargetName="Bd" Property="Background" Value="#FF224460" />
+                        </Trigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter TargetName="Bd" Property="Opacity" Value="0.4" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style x:Key="Style.Dialog.Button.Secondary" TargetType="Button">
+        <Setter Property="Width" Value="80" />
+        <Setter Property="Height" Value="32" />
+        <Setter Property="FontFamily" Value="{DynamicResource Font.Primary}" />
+        <Setter Property="FontSize" Value="11" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="Foreground" Value="{StaticResource Brush.Dialog.Btn.Secondary.Fg}" />
+        <Setter Property="Background" Value="{StaticResource Brush.Dialog.Btn.Secondary.Bg}" />
+        <Setter Property="BorderBrush" Value="{StaticResource Brush.Dialog.Btn.Secondary.Border}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Border x:Name="Bd"
+                            Background="{TemplateBinding Background}"
+                            BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="{TemplateBinding BorderThickness}"
+                            CornerRadius="4">
+                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="Bd" Property="Background" Value="#FFF4F6F7" />
+                            <Setter TargetName="Bd" Property="BorderBrush" Value="#FFB0B8BD" />
+                        </Trigger>
+                        <Trigger Property="IsPressed" Value="True">
+                            <Setter TargetName="Bd" Property="Background" Value="#FFE8ECEE" />
+                        </Trigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter TargetName="Bd" Property="Opacity" Value="0.4" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+</ResourceDictionary>

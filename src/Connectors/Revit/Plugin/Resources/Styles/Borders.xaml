@@ -1,0 +1,20 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <!-- Border radius tokens -->
+    <CornerRadius x:Key="Radius.None">0</CornerRadius>
+    <CornerRadius x:Key="Radius.Xs">2</CornerRadius>
+    <CornerRadius x:Key="Radius.Sm">3</CornerRadius>
+    <CornerRadius x:Key="Radius.Md">5</CornerRadius>
+    <CornerRadius x:Key="Radius.Lg">8</CornerRadius>
+    <CornerRadius x:Key="Radius.Window.Top">8,8,0,0</CornerRadius>
+    <CornerRadius x:Key="Radius.Window.Bottom">0,0,8,8</CornerRadius>
+    <CornerRadius x:Key="Radius.Full">999</CornerRadius>
+
+    <!-- Border thickness tokens -->
+    <Thickness x:Key="Border.Standard">1</Thickness>
+    <Thickness x:Key="Border.Emphasized">1.5</Thickness>
+    <Thickness x:Key="Border.Strong">2</Thickness>
+    <Thickness x:Key="Border.Focus">2</Thickness>
+    <Thickness x:Key="Border.Accent">3</Thickness>
+    <Thickness x:Key="Border.Selection">3</Thickness>
+</ResourceDictionary>

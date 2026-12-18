@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Revit-free logic of the Revit tools: geometry matching, rules and validation that can be unit-tested without Revit. -->
+  <PropertyGroup>
+    <TargetFramework>netstandard2.0</TargetFramework>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <LangVersion>latest</LangVersion>
+    <RootNamespace>Modularis.Revit.Mcp.Core</RootNamespace>
+    <AssemblyName>Modularis.Revit.Mcp.Core</AssemblyName>
+  </PropertyGroup>
+</Project>

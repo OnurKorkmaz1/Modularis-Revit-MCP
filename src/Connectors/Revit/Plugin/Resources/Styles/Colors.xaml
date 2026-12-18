@@ -1,0 +1,76 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Color x:Key="Color.Primary">#2563EB</Color>
+    <Color x:Key="Color.Text.Primary">#263238</Color>
+    <Color x:Key="Color.Text.Secondary">#687780</Color>
+    <Color x:Key="Color.Text.Muted">#9DAAAF</Color>
+    <Color x:Key="Color.Text.Inverse">#FFFFFF</Color>
+    <Color x:Key="Color.Text.Link">#3B6F8F</Color>
+    <Color x:Key="Color.Text.Error">#B91C1C</Color>
+    <Color x:Key="Color.Text.Warning">#B45309</Color>
+    <Color x:Key="Color.Text.Success">#15803D</Color>
+    <Color x:Key="Color.Text.Disabled">#9DAAAF</Color>
+    <Color x:Key="Color.Text.Placeholder">#9DAAAF</Color>
+    <Color x:Key="Color.Surface">#FFFFFF</Color>
+    <Color x:Key="Color.SurfaceAlt">#F3F4F6</Color>
+    <Color x:Key="Color.Border">#D1D5DB</Color>
+    <Color x:Key="Color.Border.Default">#CED5D9</Color>
+    <Color x:Key="Color.Border.Strong">#9DAAAF</Color>
+    <Color x:Key="Color.Border.Subtle">#E2E5E8</Color>
+    <Color x:Key="Color.Border.Focus">#3B6F8F</Color>
+    <Color x:Key="Color.Background.Surface">#FFFFFF</Color>
+    <Color x:Key="Color.Background.Subtle">#F1F3F4</Color>
+    <Color x:Key="Color.Background.Selected">#DCEAF2</Color>
+    <Color x:Key="Color.Action.Primary">#3B6F8F</Color>
+    <Color x:Key="Color.Action.PrimaryHover">#335F7D</Color>
+    <Color x:Key="Color.Action.PrimaryPressed">#2B516B</Color>
+    <Color x:Key="Color.Action.PrimaryDisabled">#A9B8C1</Color>
+    <Color x:Key="Color.Status.Warning">#D97706</Color>
+    <Color x:Key="Color.Status.Warning.Background">#FFF7ED</Color>
+
+    <Color x:Key="Color.Action.SecondaryHover">#F1F3F4</Color>
+    <Color x:Key="Color.Action.SecondaryPressed">#E2E5E8</Color>
+    <Color x:Key="Color.Action.IconActive">#DCEAF2</Color>
+    <Color x:Key="Color.Nav.Background">#EEF3F7</Color>
+    <Color x:Key="Color.Nav.ItemHover">#E2E5E8</Color>
+    <Color x:Key="Color.Nav.ItemSelected">#DCEAF2</Color>
+    <Color x:Key="Color.Nav.ItemSelectedAccent">#3B6F8F</Color>
+
+    <SolidColorBrush x:Key="Brush.Primary" Color="{StaticResource Color.Primary}" />
+    <SolidColorBrush x:Key="Brush.Text.Primary" Color="{StaticResource Color.Text.Primary}" />
+    <SolidColorBrush x:Key="Brush.Text.Secondary" Color="{StaticResource Color.Text.Secondary}" />
+    <SolidColorBrush x:Key="Brush.Text.Muted" Color="{StaticResource Color.Text.Muted}" />
+    <SolidColorBrush x:Key="Brush.Text.Inverse" Color="{StaticResource Color.Text.Inverse}" />
+    <SolidColorBrush x:Key="Brush.Text.Link" Color="{StaticResource Color.Text.Link}" />
+    <SolidColorBrush x:Key="Brush.Text.Error" Color="{StaticResource Color.Text.Error}" />
+    <SolidColorBrush x:Key="Brush.Text.Warning" Color="{StaticResource Color.Text.Warning}" />
+    <SolidColorBrush x:Key="Brush.Text.Success" Color="{StaticResource Color.Text.Success}" />
+    <SolidColorBrush x:Key="Brush.Text.Disabled" Color="{StaticResource Color.Text.Disabled}" />
+    <SolidColorBrush x:Key="Brush.Text.Placeholder" Color="{StaticResource Color.Text.Placeholder}" />
+    <SolidColorBrush x:Key="Brush.Text" Color="{StaticResource Color.Text.Primary}" />
+    <SolidColorBrush x:Key="Brush.MutedText" Color="{StaticResource Color.Text.Muted}" />
+    <SolidColorBrush x:Key="Brush.Surface" Color="{StaticResource Color.Surface}" />
+    <SolidColorBrush x:Key="Brush.SurfaceAlt" Color="{StaticResource Color.SurfaceAlt}" />
+    <SolidColorBrush x:Key="Brush.Border" Color="{StaticResource Color.Border}" />
+    <SolidColorBrush x:Key="Brush.Border.Default" Color="{StaticResource Color.Border.Default}" />
+    <SolidColorBrush x:Key="Brush.Border.Strong" Color="{StaticResource Color.Border.Strong}" />
+    <SolidColorBrush x:Key="Brush.Border.Subtle" Color="{StaticResource Color.Border.Subtle}" />
+    <SolidColorBrush x:Key="Brush.Border.Focus" Color="{StaticResource Color.Border.Focus}" />
+    <SolidColorBrush x:Key="Brush.Background.Surface" Color="{StaticResource Color.Background.Surface}" />
+    <SolidColorBrush x:Key="Brush.Background.Subtle" Color="{StaticResource Color.Background.Subtle}" />
+    <SolidColorBrush x:Key="Brush.Background.Selected" Color="{StaticResource Color.Background.Selected}" />
+    <SolidColorBrush x:Key="Brush.Action.Primary" Color="{StaticResource Color.Action.Primary}" />
+    <SolidColorBrush x:Key="Brush.Action.PrimaryHover" Color="{StaticResource Color.Action.PrimaryHover}" />
+    <SolidColorBrush x:Key="Brush.Action.PrimaryPressed" Color="{StaticResource Color.Action.PrimaryPressed}" />
+    <SolidColorBrush x:Key="Brush.Action.PrimaryDisabled" Color="{StaticResource Color.Action.PrimaryDisabled}" />
+    <SolidColorBrush x:Key="Brush.Status.Warning" Color="{StaticResource Color.Status.Warning}" />
+    <SolidColorBrush x:Key="Brush.Status.Warning.Background" Color="{StaticResource Color.Status.Warning.Background}" />
+    <SolidColorBrush x:Key="Brush.Action.SecondaryHover" Color="{StaticResource Color.Action.SecondaryHover}" />
+    <SolidColorBrush x:Key="Brush.Action.SecondaryPressed" Color="{StaticResource Color.Action.SecondaryPressed}" />
+    <SolidColorBrush x:Key="Brush.Action.IconActive" Color="{StaticResource Color.Action.IconActive}" />
+    <SolidColorBrush x:Key="Brush.Nav.Background" Color="{StaticResource Color.Nav.Background}" />
+    <SolidColorBrush x:Key="Brush.Nav.ItemHover" Color="{StaticResource Color.Nav.ItemHover}" />
+    <SolidColorBrush x:Key="Brush.Nav.ItemSelected" Color="{StaticResource Color.Nav.ItemSelected}" />
+    <SolidColorBrush x:Key="Brush.Nav.ItemSelectedAccent" Color="{StaticResource Color.Nav.ItemSelectedAccent}" />
+    <SolidColorBrush x:Key="Brush.Nav.ItemSelectedText" Color="{StaticResource Color.Text.Link}" />
+</ResourceDictionary>

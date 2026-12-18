@@ -1,0 +1,101 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=mscorlib">
+    <SolidColorBrush x:Key="Brush.Wizard.Step.Active" Color="#3B6F8F" />
+    <SolidColorBrush x:Key="Brush.Wizard.Step.Inactive" Color="#CED5D9" />
+    <SolidColorBrush x:Key="Brush.Wizard.Connector.Done" Color="#3B6F8F" />
+    <SolidColorBrush x:Key="Brush.Wizard.Connector.Pending" Color="#CED5D9" />
+    <SolidColorBrush x:Key="Brush.Wizard.Label.Default" Color="#263238" />
+    <SolidColorBrush x:Key="Brush.Wizard.Label.Inactive" Color="#687780" />
+    <SolidColorBrush x:Key="Brush.Wizard.Number.OnActive" Color="#FFFFFF" />
+
+    <sys:Double x:Key="Wizard.Step.Size">24</sys:Double>
+    <CornerRadius x:Key="Wizard.Step.CornerRadius">12</CornerRadius>
+    <sys:Double x:Key="Wizard.Connector.Width">100</sys:Double>
+    <sys:Double x:Key="Wizard.Connector.Height">2</sys:Double>
+    <sys:Double x:Key="Wizard.ItemSpacing">8</sys:Double>
+    <sys:Double x:Key="Wizard.LabelFontSize">12</sys:Double>
+    <sys:Double x:Key="Wizard.TitleFontSize">13</sys:Double>
+
+    <Style x:Key="Style.Wizard.Title" TargetType="{x:Type TextBlock}">
+        <Setter Property="FontFamily" Value="{DynamicResource Font.Primary}" />
+        <Setter Property="FontSize" Value="{StaticResource Wizard.TitleFontSize}" />
+        <Setter Property="FontWeight" Value="Bold" />
+        <Setter Property="Foreground" Value="{StaticResource Brush.Wizard.Label.Default}" />
+        <Setter Property="Margin" Value="0,0,0,24" />
+    </Style>
+
+    <Style x:Key="Style.Wizard.StepCircle.Active" TargetType="{x:Type Border}">
+        <Setter Property="Width" Value="{StaticResource Wizard.Step.Size}" />
+        <Setter Property="Height" Value="{StaticResource Wizard.Step.Size}" />
+        <Setter Property="CornerRadius" Value="{StaticResource Wizard.Step.CornerRadius}" />
+        <Setter Property="Background" Value="{StaticResource Brush.Wizard.Step.Active}" />
+        <Setter Property="HorizontalAlignment" Value="Center" />
+    </Style>
+
+    <Style x:Key="Style.Wizard.StepCircle.Inactive" TargetType="{x:Type Border}">
+        <Setter Property="Width" Value="{StaticResource Wizard.Step.Size}" />
+        <Setter Property="Height" Value="{StaticResource Wizard.Step.Size}" />
+        <Setter Property="CornerRadius" Value="{StaticResource Wizard.Step.CornerRadius}" />
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="BorderBrush" Value="{StaticResource Brush.Wizard.Step.Inactive}" />
+        <Setter Property="BorderThickness" Value="2" />
+        <Setter Property="HorizontalAlignment" Value="Center" />
+    </Style>
+
+    <Style x:Key="Style.Wizard.StepNumber.Active" TargetType="{x:Type TextBlock}">
+        <Setter Property="FontFamily" Value="{DynamicResource Font.Primary}" />
+        <Setter Property="FontSize" Value="{StaticResource Wizard.LabelFontSize}" />
+        <Setter Property="FontWeight" Value="Bold" />
+        <Setter Property="Foreground" Value="{StaticResource Brush.Wizard.Number.OnActive}" />
+        <Setter Property="HorizontalAlignment" Value="Center" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
+
+    <Style x:Key="Style.Wizard.StepNumber.Inactive" TargetType="{x:Type TextBlock}">
+        <Setter Property="FontFamily" Value="{DynamicResource Font.Primary}" />
+        <Setter Property="FontSize" Value="{StaticResource Wizard.LabelFontSize}" />
+        <Setter Property="FontWeight" Value="Regular" />
+        <Setter Property="Foreground" Value="{StaticResource Brush.Wizard.Label.Inactive}" />
+        <Setter Property="HorizontalAlignment" Value="Center" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
+
+    <Style x:Key="Style.Wizard.Label.Completed" TargetType="{x:Type TextBlock}">
+        <Setter Property="FontFamily" Value="{DynamicResource Font.Primary}" />
+        <Setter Property="FontSize" Value="{StaticResource Wizard.LabelFontSize}" />
+        <Setter Property="FontWeight" Value="Regular" />
+        <Setter Property="Foreground" Value="{StaticResource Brush.Wizard.Label.Default}" />
+        <Setter Property="HorizontalAlignment" Value="Center" />
+    </Style>
+
+    <Style x:Key="Style.Wizard.Label.Active" TargetType="{x:Type TextBlock}">
+        <Setter Property="FontFamily" Value="{DynamicResource Font.Primary}" />
+        <Setter Property="FontSize" Value="{StaticResource Wizard.LabelFontSize}" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="Foreground" Value="{StaticResource Brush.Wizard.Label.Default}" />
+        <Setter Property="HorizontalAlignment" Value="Center" />
+    </Style>
+
+    <Style x:Key="Style.Wizard.Label.Inactive" TargetType="{x:Type TextBlock}">
+        <Setter Property="FontFamily" Value="{DynamicResource Font.Primary}" />
+        <Setter Property="FontSize" Value="{StaticResource Wizard.LabelFontSize}" />
+        <Setter Property="FontWeight" Value="Regular" />
+        <Setter Property="Foreground" Value="{StaticResource Brush.Wizard.Label.Inactive}" />
+        <Setter Property="HorizontalAlignment" Value="Center" />
+    </Style>
+
+    <Style x:Key="Style.Wizard.Connector.Done" TargetType="{x:Type Rectangle}">
+        <Setter Property="Width" Value="{StaticResource Wizard.Connector.Width}" />
+        <Setter Property="Height" Value="{StaticResource Wizard.Connector.Height}" />
+        <Setter Property="Fill" Value="{StaticResource Brush.Wizard.Connector.Done}" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
+
+    <Style x:Key="Style.Wizard.Connector.Pending" TargetType="{x:Type Rectangle}">
+        <Setter Property="Width" Value="{StaticResource Wizard.Connector.Width}" />
+        <Setter Property="Height" Value="{StaticResource Wizard.Connector.Height}" />
+        <Setter Property="Fill" Value="{StaticResource Brush.Wizard.Connector.Pending}" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
+</ResourceDictionary>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RevitAddIns>
+    <AddIn Type="Application">
+        <Name>Modularis Revit MCP</Name>
+        <Assembly>Modularis.Revit.Mcp\Modularis.Revit.Mcp.dll</Assembly>
+        <AddInId>6F1C2B7E-4E0D-4C55-9A31-3B8D2C4E9A17</AddInId>
+        <FullClassName>Modularis.Revit.Mcp.Application</FullClassName>
+        <VendorId>Modularis</VendorId>
+        <VendorDescription>Modularis</VendorDescription>
+    </AddIn>
+    <ManifestSettings>
+        <!-- Revit 2026+: kendi yükleme bağlamında çalışır, Modularis Core (RevitAddIn) ile DLL paylaşmaz. -->
+        <UseRevitContext>False</UseRevitContext>
+        <ContextName>Modularis Revit MCP</ContextName>
+    </ManifestSettings>
+</RevitAddIns>

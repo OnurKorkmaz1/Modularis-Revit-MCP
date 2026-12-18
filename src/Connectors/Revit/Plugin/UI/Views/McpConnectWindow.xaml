@@ -1,0 +1,297 @@
+<Window x:Class="Modularis.Revit.Mcp.Views.McpConnectWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="MCP Connect"
+        Width="440"
+        Height="440"
+        WindowStartupLocation="CenterOwner"
+        WindowStyle="None"
+        ResizeMode="CanResize"
+        AllowsTransparency="True"
+        Background="Transparent"
+        FontFamily="{DynamicResource Font.Primary}"
+        UseLayoutRounding="True"
+        SnapsToDevicePixels="True">
+    <Window.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="/Modularis.Revit.Mcp;component/Resources/Themes/LightTheme.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+
+            <Style x:Key="Mcp.ToolListBoxItem" TargetType="ListBoxItem">
+                <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+                <Setter Property="Padding" Value="0" />
+                <Setter Property="Margin" Value="0" />
+                <Setter Property="Background" Value="Transparent" />
+                <Setter Property="BorderThickness" Value="0" />
+                <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="ListBoxItem">
+                            <Border x:Name="RowBackground"
+                                    Background="{TemplateBinding Background}">
+                                <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                                  VerticalAlignment="Center" />
+                            </Border>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter TargetName="RowBackground" Property="Background" Value="{DynamicResource Brush.Action.SecondaryHover}" />
+                                </Trigger>
+                                <Trigger Property="IsSelected" Value="True">
+                                    <Setter TargetName="RowBackground" Property="Background" Value="{DynamicResource Brush.Background.Selected}" />
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+
+            <Style x:Key="Mcp.ToolRiskBadge" TargetType="Border">
+                <Setter Property="MinWidth" Value="68" />
+                <Setter Property="Height" Value="18" />
+                <Setter Property="Padding" Value="6,0" />
+                <Setter Property="CornerRadius" Value="{DynamicResource Radius.Xs}" />
+                <Setter Property="Background" Value="{DynamicResource Brush.Background.Subtle}" />
+                <Style.Triggers>
+                    <DataTrigger Binding="{Binding Risk}" Value="READONLY">
+                        <Setter Property="Background" Value="#ECFDF3" />
+                    </DataTrigger>
+                    <DataTrigger Binding="{Binding Risk}" Value="UIACTION">
+                        <Setter Property="Background" Value="{DynamicResource Brush.Background.Selected}" />
+                    </DataTrigger>
+                    <DataTrigger Binding="{Binding Risk}" Value="MODELMODIFY">
+                        <Setter Property="Background" Value="{DynamicResource Brush.Status.Warning.Background}" />
+                    </DataTrigger>
+                    <DataTrigger Binding="{Binding Risk}" Value="DESTRUCTIVE">
+                        <Setter Property="Background" Value="#FEF2F2" />
+                    </DataTrigger>
+                </Style.Triggers>
+            </Style>
+
+            <Style x:Key="Mcp.ToolRiskText" TargetType="TextBlock">
+                <Setter Property="FontFamily" Value="Consolas" />
+                <Setter Property="FontSize" Value="8" />
+                <Setter Property="Foreground" Value="{DynamicResource Brush.Text.Secondary}" />
+                <Setter Property="HorizontalAlignment" Value="Center" />
+                <Setter Property="VerticalAlignment" Value="Center" />
+                <Style.Triggers>
+                    <DataTrigger Binding="{Binding Risk}" Value="READONLY">
+                        <Setter Property="Foreground" Value="{DynamicResource Brush.Text.Success}" />
+                    </DataTrigger>
+                    <DataTrigger Binding="{Binding Risk}" Value="UIACTION">
+                        <Setter Property="Foreground" Value="{DynamicResource Brush.Action.Primary}" />
+                    </DataTrigger>
+                    <DataTrigger Binding="{Binding Risk}" Value="MODELMODIFY">
+                        <Setter Property="Foreground" Value="{DynamicResource Brush.Text.Warning}" />
+                    </DataTrigger>
+                    <DataTrigger Binding="{Binding Risk}" Value="DESTRUCTIVE">
+                        <Setter Property="Foreground" Value="{DynamicResource Brush.Text.Error}" />
+                    </DataTrigger>
+                </Style.Triggers>
+            </Style>
+        </ResourceDictionary>
+    </Window.Resources>
+
+    <Border Style="{StaticResource Window.Chrome.Outer}">
+        <Border Style="{StaticResource Window.Chrome.Clip}">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="32" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                    <RowDefinition Height="38" />
+                </Grid.RowDefinitions>
+
+                <Border Grid.Row="0"
+                        Style="{StaticResource Window.Chrome.TitleBar}"
+                        MouseLeftButtonDown="TitleBar_OnMouseLeftButtonDown">
+                    <Grid>
+                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                            <TextBlock Text="T" Style="{StaticResource Window.Chrome.AppIconText}" Foreground="#F4F3EF" />
+                            <TextBlock Text="TEKFEN" Foreground="#F4F3EF" FontSize="10" Margin="4,0,0,0" />
+                            <Border Width="1" Height="14" Background="White" Opacity=".35" Margin="12,0" />
+                            <TextBlock Text="MCP Connect" Style="{StaticResource Window.Chrome.TitleText}" />
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                            <Button Content="_" Style="{StaticResource Window.Chrome.ControlButton}" Click="Minimize_OnClick" />
+                            <Button Content="□" Style="{StaticResource Window.Chrome.ControlButton}" Click="Maximize_OnClick" />
+                            <Button Content="X" Style="{StaticResource Window.Chrome.CloseButton}" Click="Close_OnClick" />
+                        </StackPanel>
+                    </Grid>
+                </Border>
+
+                <StackPanel Grid.Row="1" Margin="16,14,16,10">
+                    <Grid>
+                        <StackPanel>
+                            <TextBlock Text="Revit MCP Bridge" Style="{StaticResource Text.Body}" FontSize="15" FontWeight="SemiBold" />
+                            <TextBlock Text="Connect an AI assistant to this Revit session" Style="{StaticResource Text.Caption}" Margin="0,3,0,0" />
+                        </StackPanel>
+                        <Border HorizontalAlignment="Right" Background="#F0FDF4" CornerRadius="{DynamicResource Radius.Sm}" Padding="10,0" Height="24">
+                            <TextBlock Text="{Binding ReadyStatusText}" Foreground="{DynamicResource Brush.Text.Success}" Style="{StaticResource Text.Caption}" VerticalAlignment="Center" />
+                        </Border>
+                    </Grid>
+                    <Grid Height="32" Margin="0,12,0,0" Background="{DynamicResource Brush.Background.Subtle}">
+                        <TextBlock Text="ACTIVE DOCUMENT" Style="{StaticResource Text.Caption}" Margin="10,0" VerticalAlignment="Center" />
+                        <TextBlock Text="{Binding ActiveDocument}" Style="{StaticResource Text.Body}" FontSize="11" Margin="0,0,10,0" HorizontalAlignment="Right" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
+                    </Grid>
+                </StackPanel>
+
+                <TabControl Grid.Row="2"
+                            Style="{StaticResource TabControl.Default}"
+                            SelectedIndex="{Binding SelectedTabIndex, Mode=TwoWay}">
+                    <TabItem Header="Connection" Style="{StaticResource TabItem.Default}">
+                        <ScrollViewer VerticalScrollBarVisibility="Auto">
+                            <StackPanel Margin="16,12,16,12">
+                                <TextBlock Text="ACTIVITY" Style="{StaticResource Text.TableHeader}" />
+                                <Grid Margin="0,10,0,14">
+                                    <TextBlock Text="Last request" Style="{StaticResource Text.Body}" />
+                                    <TextBlock Text="{Binding LastRequestText}" Style="{StaticResource Text.Caption}" HorizontalAlignment="Right" TextTrimming="CharacterEllipsis" MaxWidth="260" />
+                                </Grid>
+                                <Border Background="{DynamicResource Brush.Background.Subtle}" CornerRadius="{DynamicResource Radius.Sm}" Padding="12,10">
+                                    <StackPanel>
+                                        <TextBlock Text="Connect Claude or ChatGPT in Modularis Desktop" Style="{StaticResource Text.Body}" FontSize="12" FontWeight="SemiBold" />
+                                        <TextBlock Text="Open Modularis Desktop and use Home. Nothing to set up here; this window only shows the status."
+                                                   Style="{StaticResource Text.Caption}" TextWrapping="Wrap" Margin="0,4,0,0" />
+                                    </StackPanel>
+                                </Border>
+                            </StackPanel>
+                        </ScrollViewer>
+                    </TabItem>
+
+                    <TabItem Header="Tools" Style="{StaticResource TabItem.Default}">
+                        <Grid Margin="16,12">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="*" />
+                            </Grid.RowDefinitions>
+                            <Grid>
+                                <TextBlock Text="TOOL CATALOG" Style="{StaticResource Text.TableHeader}" />
+                                <TextBlock Text="{Binding ToolCountText}" Style="{StaticResource Text.Caption}" HorizontalAlignment="Right" />
+                            </Grid>
+                            <Grid Grid.Row="1" Margin="0,8,0,8">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="8" />
+                                    <ColumnDefinition Width="150" />
+                                </Grid.ColumnDefinitions>
+                                <TextBox Text="{Binding ToolSearch, UpdateSourceTrigger=PropertyChanged}"
+                                         Tag="Search tools"
+                                         Height="28"
+                                         Style="{StaticResource Input.SearchBox}" />
+                                <ComboBox Grid.Column="2"
+                                          ItemsSource="{Binding ToolPacks}"
+                                          SelectedItem="{Binding SelectedToolPack}"
+                                          DisplayMemberPath="DisplayName"
+                                          Height="28"
+                                          Style="{StaticResource ComboBox.Default}" />
+                            </Grid>
+                            <Border Grid.Row="2"
+                                    Style="{StaticResource Window.Section.List}"
+                                    CornerRadius="{DynamicResource Radius.Sm}"
+                                    ClipToBounds="True">
+                                <ListBox ItemsSource="{Binding ToolItemsView}"
+                                         ItemContainerStyle="{StaticResource Mcp.ToolListBoxItem}"
+                                         Background="Transparent"
+                                         BorderThickness="0"
+                                         ScrollViewer.CanContentScroll="True"
+                                         ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                                         ScrollViewer.VerticalScrollBarVisibility="Auto"
+                                         VirtualizingPanel.IsVirtualizing="True"
+                                         VirtualizingPanel.IsVirtualizingWhenGrouping="True"
+                                         VirtualizingPanel.VirtualizationMode="Recycling">
+                                    <ListBox.Resources>
+                                        <Style TargetType="{x:Type ScrollBar}" BasedOn="{StaticResource Style.ScrollBar.Vertical}" />
+                                    </ListBox.Resources>
+                                    <ListBox.ItemsPanel>
+                                        <ItemsPanelTemplate>
+                                            <VirtualizingStackPanel />
+                                        </ItemsPanelTemplate>
+                                    </ListBox.ItemsPanel>
+                                    <ListBox.GroupStyle>
+                                        <GroupStyle>
+                                            <GroupStyle.HeaderTemplate>
+                                                <DataTemplate>
+                                                    <Border Height="28"
+                                                            Padding="8,0"
+                                                            Background="{DynamicResource Brush.Background.Subtle}"
+                                                            BorderBrush="{DynamicResource Brush.Border.Subtle}"
+                                                            BorderThickness="0,0,0,1">
+                                                        <TextBlock Text="{Binding Name}"
+                                                                   Style="{StaticResource Text.TableHeader}"
+                                                                   VerticalAlignment="Center" />
+                                                    </Border>
+                                                </DataTemplate>
+                                            </GroupStyle.HeaderTemplate>
+                                            <GroupStyle.Panel>
+                                                <ItemsPanelTemplate>
+                                                    <VirtualizingStackPanel />
+                                                </ItemsPanelTemplate>
+                                            </GroupStyle.Panel>
+                                        </GroupStyle>
+                                    </ListBox.GroupStyle>
+                                    <ListBox.ItemTemplate>
+                                        <DataTemplate>
+                                            <Border Height="32"
+                                                    Padding="8,0"
+                                                    BorderBrush="{DynamicResource Brush.Border.Subtle}"
+                                                    BorderThickness="0,0,0,1"
+                                                    ToolTipService.ShowDuration="30000">
+                                                <Border.ToolTip>
+                                                    <ToolTip>
+                                                        <StackPanel MaxWidth="300">
+                                                            <TextBlock Text="{Binding Id}" FontWeight="SemiBold" Foreground="{DynamicResource Brush.Text.Primary}" />
+                                                            <TextBlock Text="{Binding Description}" Margin="0,4,0,0" TextWrapping="Wrap" Foreground="{DynamicResource Brush.Text.Secondary}" />
+                                                            <TextBlock Text="{Binding PackDescription}" Margin="0,6,0,0" TextWrapping="Wrap" FontSize="10" Foreground="{DynamicResource Brush.Text.Muted}" />
+                                                        </StackPanel>
+                                                    </ToolTip>
+                                                </Border.ToolTip>
+                                                <Grid>
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition Width="*" />
+                                                        <ColumnDefinition Width="Auto" />
+                                                    </Grid.ColumnDefinitions>
+                                                    <TextBlock Text="{Binding Id}"
+                                                               Style="{StaticResource Text.Body}"
+                                                               FontSize="11"
+                                                               VerticalAlignment="Center"
+                                                               TextTrimming="CharacterEllipsis" />
+                                                    <Border Grid.Column="1" Style="{StaticResource Mcp.ToolRiskBadge}" Margin="8,0,0,0">
+                                                        <TextBlock Text="{Binding Risk}" Style="{StaticResource Mcp.ToolRiskText}" />
+                                                    </Border>
+                                                </Grid>
+                                            </Border>
+                                        </DataTemplate>
+                                    </ListBox.ItemTemplate>
+                                </ListBox>
+                            </Border>
+                        </Grid>
+                    </TabItem>
+
+                    <TabItem Header="Settings" Style="{StaticResource TabItem.Default}">
+                        <ScrollViewer VerticalScrollBarVisibility="Auto">
+                            <StackPanel Margin="16,12">
+                                <TextBlock Text="GENERAL" Style="{StaticResource Text.TableHeader}" Margin="0,0,0,4" />
+                                <ToggleButton Content="Start with Revit&#x0a;Initialize the Bridge automatically" IsChecked="{Binding EnableOnStartup}" Style="{StaticResource ToggleButton.Default}" Margin="0,0,0,10" />
+                                
+                                <ToggleButton Content="Diagnostic logging&#x0a;Record request and error information" IsChecked="{Binding DiagnosticLogging}" Style="{StaticResource ToggleButton.Default}" Margin="0,0,0,10" />
+                                
+                                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,12,0,0">
+                                    
+                                    <Button Content="Save Settings" Command="{Binding SaveSettingsCommand}" Style="{StaticResource Button.Secondary.Compact}" />
+                                </StackPanel>
+                            </StackPanel>
+                        </ScrollViewer>
+                    </TabItem>
+                </TabControl>
+
+                <Border Grid.Row="3" Style="{StaticResource Footer.Container}">
+                    <Grid Margin="16,0">
+                        
+                        <Button Content="Close" Width="88" Style="{StaticResource Footer.SecondaryButton}" HorizontalAlignment="Right" Click="Close_OnClick" />
+                    </Grid>
+                </Border>
+            </Grid>
+        </Border>
+    </Border>
+</Window>

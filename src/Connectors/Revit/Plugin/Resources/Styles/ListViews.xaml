@@ -1,0 +1,402 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=mscorlib">
+    <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="/Modularis.Revit.Mcp;component/Resources/Styles/Typography.xaml" />
+        <ResourceDictionary Source="/Modularis.Revit.Mcp;component/Resources/Styles/Buttons.xaml" />
+        <ResourceDictionary Source="/Modularis.Revit.Mcp;component/Resources/Styles/ComboBoxes.xaml" />
+        <ResourceDictionary Source="/Modularis.Revit.Mcp;component/Resources/Styles/RadioButtons.xaml" />
+    </ResourceDictionary.MergedDictionaries>
+
+    <sys:Double x:Key="ListView.Table.Header.Height">28</sys:Double>
+    <sys:Double x:Key="ListView.Table.Row.Height">24</sys:Double>
+    <sys:Double x:Key="ListView.Table.Header.FontSize">11</sys:Double>
+    <sys:Double x:Key="ListView.Table.Row.FontSize">11</sys:Double>
+    <sys:Double x:Key="ListView.Table.Filter.Header.FontSize">11</sys:Double>
+    <sys:Double x:Key="ListView.Table.Filter.ComboBox.Width">100</sys:Double>
+    <sys:Double x:Key="ListView.Table.Filter.ComboBox.Height">28</sys:Double>
+    <sys:Double x:Key="ListView.Table.Radio.Size">16</sys:Double>
+    <sys:Double x:Key="ListView.Table.Radio.DotSize">8</sys:Double>
+    <sys:Double x:Key="ListView.Table.Radio.GroupGap">16</sys:Double>
+    <GridLength x:Key="ListView.Table.Radio.LabelGap">6</GridLength>
+    <sys:Double x:Key="ListView.Table.TopSection.Gap">24</sys:Double>
+    <sys:Double x:Key="ListView.Table.FilterGrid.Gap">32</sys:Double>
+    <sys:Double x:Key="ListView.Table.Footer.Button.Width">100</sys:Double>
+    <sys:Double x:Key="ListView.Table.Footer.Button.Height">32</sys:Double>
+    <sys:Double x:Key="ListView.Table.Footer.InfoIcon.Size">16</sys:Double>
+
+    <Style x:Key="Style.ListView.Table.Container" TargetType="{x:Type Border}">
+        <Setter Property="Background" Value="#FFFFFFFF" />
+        <Setter Property="BorderBrush" Value="#FFCED5D9" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="CornerRadius" Value="4" />
+        <Setter Property="ClipToBounds" Value="True" />
+        <Setter Property="SnapsToDevicePixels" Value="True" />
+    </Style>
+
+    <Style x:Key="Style.ListView.Table.Header" TargetType="{x:Type Border}">
+        <Setter Property="Height" Value="{StaticResource ListView.Table.Header.Height}" />
+        <Setter Property="Background" Value="#FFF4F6F7" />
+        <Setter Property="BorderBrush" Value="#FFCED5D9" />
+        <Setter Property="BorderThickness" Value="0,0,0,1" />
+        <Setter Property="Padding" Value="8,0,8,0" />
+        <Setter Property="SnapsToDevicePixels" Value="True" />
+    </Style>
+
+    <Style x:Key="Style.ListView.Table.HeaderText" TargetType="{x:Type TextBlock}" BasedOn="{StaticResource Text.TableHeader}">
+        <Setter Property="Foreground" Value="#FF687780" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
+
+    <Style x:Key="Style.ListView.Table.GroupHeader" TargetType="{x:Type StackPanel}">
+        <Setter Property="Orientation" Value="Horizontal" />
+        <Setter Property="HorizontalAlignment" Value="Left" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
+
+    <Style x:Key="Style.ListView.Table.FilterLabel" TargetType="{x:Type TextBlock}" BasedOn="{StaticResource Text.TableHeader}">
+        <Setter Property="Foreground" Value="#FF1C242C" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
+
+    <Style x:Key="Style.ListView.Table.Separator" TargetType="{x:Type Border}">
+        <Setter Property="Height" Value="1" />
+        <Setter Property="Background" Value="#FFE2E5E8" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+        <Setter Property="Margin" Value="12,0,0,0" />
+    </Style>
+
+    <Style x:Key="Style.ListView.Table.TopSection" TargetType="{x:Type StackPanel}">
+        <Setter Property="Orientation" Value="Vertical" />
+        <Setter Property="Margin" Value="0,12,0,18" />
+        <Setter Property="Height" Value="77" />
+    </Style>
+
+    <Style x:Key="Style.ListView.Table.FilterGrid" TargetType="{x:Type Grid}">
+        <Setter Property="HorizontalAlignment" Value="Stretch" />
+        <Setter Property="VerticalAlignment" Value="Top" />
+    </Style>
+
+    <Style x:Key="Style.ListView.Table.FilterColumn" TargetType="{x:Type StackPanel}">
+        <Setter Property="Orientation" Value="Vertical" />
+        <Setter Property="VerticalAlignment" Value="Top" />
+    </Style>
+
+    <Style x:Key="Style.ListView.Table.FilterRadioRow" TargetType="{x:Type StackPanel}">
+        <Setter Property="Orientation" Value="Horizontal" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
+
+    <Style x:Key="Style.ListView.Table.FilterRadioLabel" TargetType="{x:Type TextBlock}" BasedOn="{StaticResource Text.Label}">
+        <Setter Property="Foreground" Value="#FF000000" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
+
+    <Style x:Key="Style.ListView.Table.FilterRadioButton" TargetType="{x:Type RadioButton}" BasedOn="{StaticResource Style.RadioButton.Default}">
+        <Setter Property="FontFamily" Value="{DynamicResource Font.Primary}" />
+        <Setter Property="FontSize" Value="11" />
+        <Setter Property="FontWeight" Value="Medium" />
+        <Setter Property="Foreground" Value="#FF000000" />
+        <Setter Property="BorderBrush" Value="#FFCED5D9" />
+        <Setter Property="Margin" Value="0" />
+        <Style.Triggers>
+            <Trigger Property="IsChecked" Value="True">
+                <Setter Property="Foreground" Value="#FF1C242C" />
+                <Setter Property="BorderBrush" Value="#FF3B6F8F" />
+            </Trigger>
+        </Style.Triggers>
+    </Style>
+
+    <Style x:Key="Style.ListView.Table.FilterComboBox" TargetType="{x:Type ComboBox}">
+        <Setter Property="Width" Value="{StaticResource ListView.Table.Filter.ComboBox.Width}" />
+        <Setter Property="Height" Value="{StaticResource ListView.Table.Filter.ComboBox.Height}" />
+        <Setter Property="MinWidth" Value="{StaticResource ListView.Table.Filter.ComboBox.Width}" />
+        <Setter Property="FontFamily" Value="{DynamicResource Font.Primary}" />
+        <Setter Property="FontSize" Value="{StaticResource FontSize.Label}" />
+        <Setter Property="FontWeight" Value="Regular" />
+        <Setter Property="Foreground" Value="{DynamicResource Brush.Text.Primary}" />
+        <Setter Property="Background" Value="#FFFFFFFF" />
+        <Setter Property="BorderBrush" Value="#FFCED5D9" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="Padding" Value="8,0,8,0" />
+        <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+        <Setter Property="OverridesDefaultStyle" Value="True" />
+        <Setter Property="HorizontalContentAlignment" Value="Left" />
+        <Setter Property="VerticalContentAlignment" Value="Center" />
+        <Setter Property="IsEditable" Value="False" />
+        <Setter Property="ScrollViewer.HorizontalScrollBarVisibility" Value="Disabled" />
+        <Setter Property="SnapsToDevicePixels" Value="True" />
+        <Setter Property="ItemContainerStyle" Value="{StaticResource Style.ComboBoxItem.Default}" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type ComboBox}">
+                    <Grid Height="{StaticResource ListView.Table.Filter.ComboBox.Height}">
+                        <Border x:Name="MainBorder"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="3">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="20" />
+                                </Grid.ColumnDefinitions>
+                                <ContentPresenter Grid.Column="0"
+                                                  Margin="{TemplateBinding Padding}"
+                                                  Content="{TemplateBinding SelectionBoxItem}"
+                                                  ContentTemplate="{TemplateBinding SelectionBoxItemTemplate}"
+                                                  ContentStringFormat="{TemplateBinding SelectionBoxItemStringFormat}"
+                                                  VerticalAlignment="Center"
+                                                  HorizontalAlignment="Left"
+                                                  IsHitTestVisible="False" />
+                                <Path x:Name="ChevronIcon"
+                                      Grid.Column="1"
+                                      Data="M 0,0 L 5,5 L 10,0"
+                                      Stroke="#FF687780"
+                                      StrokeThickness="1.5"
+                                      StrokeLineJoin="Round"
+                                      StrokeEndLineCap="Round"
+                                      Width="10"
+                                      Height="6"
+                                      HorizontalAlignment="Center"
+                                      VerticalAlignment="Center"
+                                      IsHitTestVisible="False" />
+                                <ToggleButton Grid.Column="0"
+                                              Grid.ColumnSpan="2"
+                                              Focusable="False"
+                                              IsChecked="{Binding IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}"
+                                              Background="Transparent"
+                                              BorderThickness="0"
+                                              Template="{StaticResource Template.ComboBox.ToggleButton}" />
+                            </Grid>
+                        </Border>
+                        <Popup x:Name="PART_Popup"
+                               AllowsTransparency="True"
+                               Focusable="False"
+                               IsOpen="{TemplateBinding IsDropDownOpen}"
+                               Placement="Bottom"
+                               PlacementTarget="{Binding ElementName=MainBorder}"
+                               VerticalOffset="2"
+                               PopupAnimation="Fade">
+                            <Border Background="{DynamicResource Brush.Background.Surface}"
+                                    BorderBrush="{DynamicResource Brush.Border.Default}"
+                                    BorderThickness="1"
+                                    CornerRadius="5"
+                                    MinWidth="{Binding ActualWidth, RelativeSource={RelativeSource TemplatedParent}}">
+                                <ScrollViewer CanContentScroll="True">
+                                    <ItemsPresenter />
+                                </ScrollViewer>
+                            </Border>
+                        </Popup>
+                    </Grid>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="MainBorder" Property="BorderBrush" Value="{DynamicResource Brush.Border.Strong}" />
+                        </Trigger>
+                        <Trigger Property="IsKeyboardFocusWithin" Value="True">
+                            <Setter TargetName="MainBorder" Property="BorderBrush" Value="{DynamicResource Brush.Border.Focus}" />
+                            <Setter TargetName="MainBorder" Property="BorderThickness" Value="2" />
+                        </Trigger>
+                        <Trigger Property="IsDropDownOpen" Value="True">
+                            <Setter TargetName="MainBorder" Property="BorderBrush" Value="{DynamicResource Brush.Border.Focus}" />
+                            <Setter TargetName="MainBorder" Property="BorderThickness" Value="2" />
+                            <Setter TargetName="ChevronIcon" Property="RenderTransform">
+                                <Setter.Value>
+                                    <RotateTransform Angle="180" CenterX="5" CenterY="3" />
+                                </Setter.Value>
+                            </Setter>
+                        </Trigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter Property="Foreground" Value="{DynamicResource Brush.Text.Disabled}" />
+                            <Setter TargetName="MainBorder" Property="Background" Value="{DynamicResource Brush.Background.Subtle}" />
+                            <Setter TargetName="MainBorder" Property="BorderBrush" Value="{DynamicResource Brush.Border.Subtle}" />
+                            <Setter TargetName="ChevronIcon" Property="Stroke" Value="{DynamicResource Brush.Text.Disabled}" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style x:Key="Style.ListView.TableItem" TargetType="{x:Type ListViewItem}">
+        <Setter Property="Height" Value="{StaticResource ListView.Table.Row.Height}" />
+        <Setter Property="Padding" Value="8,0" />
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="BorderBrush" Value="#FFE2E5E8" />
+        <Setter Property="BorderThickness" Value="0,0,0,1" />
+        <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+        <Setter Property="VerticalContentAlignment" Value="Center" />
+        <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type ListViewItem}">
+                    <Border x:Name="ItemBorder"
+                            Background="{TemplateBinding Background}"
+                            BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="{TemplateBinding BorderThickness}"
+                            SnapsToDevicePixels="True">
+                        <ContentPresenter Margin="{TemplateBinding Padding}"
+                                          HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                          VerticalAlignment="{TemplateBinding VerticalContentAlignment}" />
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="ItemBorder" Property="Background" Value="#FFF4F6F7" />
+                        </Trigger>
+                        <Trigger Property="IsSelected" Value="True">
+                            <Setter TargetName="ItemBorder" Property="Background" Value="#FFEAF2F7" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style x:Key="Style.ListView.TableRowText" TargetType="{x:Type TextBlock}" BasedOn="{StaticResource Text.Body}">
+        <Setter Property="Foreground" Value="#FF1C242C" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
+
+    <Style x:Key="Style.ListView.Table.Bottom" TargetType="{x:Type Border}">
+        <Setter Property="Background" Value="#FFF4F6F7" />
+        <Setter Property="BorderBrush" Value="#FFCED5D9" />
+        <Setter Property="BorderThickness" Value="0,1,0,0" />
+        <Setter Property="Padding" Value="8" />
+        <Setter Property="SnapsToDevicePixels" Value="True" />
+    </Style>
+
+    <Style x:Key="Style.ListView.Table.Footer" TargetType="{x:Type Border}">
+        <Setter Property="Height" Value="48" />
+        <Setter Property="Background" Value="#FFF4F6F7" />
+        <Setter Property="BorderBrush" Value="#FFCED5D9" />
+        <Setter Property="BorderThickness" Value="0,1,0,0" />
+        <Setter Property="Padding" Value="20,8,20,8" />
+        <Setter Property="SnapsToDevicePixels" Value="True" />
+    </Style>
+
+    <Style x:Key="Style.ListView.Table.FooterInfoGroup" TargetType="{x:Type StackPanel}">
+        <Setter Property="Orientation" Value="Horizontal" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
+
+    <Style x:Key="Style.ListView.Table.FooterInfoIcon" TargetType="{x:Type Border}">
+        <Setter Property="Width" Value="{StaticResource ListView.Table.Footer.InfoIcon.Size}" />
+        <Setter Property="Height" Value="{StaticResource ListView.Table.Footer.InfoIcon.Size}" />
+        <Setter Property="CornerRadius" Value="8" />
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="BorderBrush" Value="#FF3B6F8F" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
+
+    <Style x:Key="Style.ListView.Table.FooterInfoText" TargetType="{x:Type TextBlock}" BasedOn="{StaticResource Text.FooterInfo}">
+        <Setter Property="Foreground" Value="#FF3B6F8F" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
+
+    <Style x:Key="Style.ListView.Table.FooterButtonGroup" TargetType="{x:Type StackPanel}">
+        <Setter Property="Orientation" Value="Horizontal" />
+        <Setter Property="HorizontalAlignment" Value="Right" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
+
+    <Style x:Key="Style.ListView.Table.FooterCombineButton" TargetType="{x:Type Button}" BasedOn="{StaticResource Style.Button.Primary}">
+        <Setter Property="Width" Value="{StaticResource ListView.Table.Footer.Button.Width}" />
+        <Setter Property="MinWidth" Value="{StaticResource ListView.Table.Footer.Button.Width}" />
+        <Setter Property="Height" Value="{StaticResource ListView.Table.Footer.Button.Height}" />
+        <Setter Property="Padding" Value="16,8,16,8" />
+        <Setter Property="FontSize" Value="{StaticResource FontSize.Button}" />
+        <Setter Property="FontWeight" Value="Medium" />
+        <Setter Property="Tag" Value="{StaticResource Button.CornerRadius.Default}" />
+    </Style>
+
+    <Style x:Key="Style.ListView.Table.RadioButton" TargetType="{x:Type RadioButton}">
+        <Setter Property="FontFamily" Value="{DynamicResource Font.Primary}" />
+        <Setter Property="FontSize" Value="{StaticResource FontSize.Label}" />
+        <Setter Property="FontWeight" Value="Medium" />
+        <Setter Property="Foreground" Value="#FF000000" />
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="BorderBrush" Value="#FFCED5D9" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+        <Setter Property="HorizontalContentAlignment" Value="Left" />
+        <Setter Property="VerticalContentAlignment" Value="Center" />
+        <Setter Property="OverridesDefaultStyle" Value="True" />
+        <Setter Property="SnapsToDevicePixels" Value="True" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type RadioButton}">
+                    <Grid VerticalAlignment="Center" SnapsToDevicePixels="True">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="16" />
+                            <ColumnDefinition Width="{StaticResource ListView.Table.Radio.LabelGap}" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+
+                        <Ellipse x:Name="OuterCircle"
+                                 Grid.Column="0"
+                                 Width="{StaticResource ListView.Table.Radio.Size}"
+                                 Height="{StaticResource ListView.Table.Radio.Size}"
+                                 HorizontalAlignment="Center"
+                                 VerticalAlignment="Center"
+                                 Fill="Transparent"
+                                 Stroke="{TemplateBinding BorderBrush}"
+                                 StrokeThickness="1" />
+
+                        <Ellipse x:Name="InnerDot"
+                                 Grid.Column="0"
+                                 Width="{StaticResource ListView.Table.Radio.DotSize}"
+                                 Height="{StaticResource ListView.Table.Radio.DotSize}"
+                                 HorizontalAlignment="Center"
+                                 VerticalAlignment="Center"
+                                 Fill="#FF3B6F8F"
+                                 Visibility="Collapsed" />
+
+                        <ContentPresenter Grid.Column="2"
+                                          HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                          VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                                          RecognizesAccessKey="True" />
+                    </Grid>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsChecked" Value="True">
+                            <Setter TargetName="OuterCircle" Property="Stroke" Value="#FF3B6F8F" />
+                            <Setter TargetName="OuterCircle" Property="StrokeThickness" Value="1" />
+                            <Setter TargetName="InnerDot" Property="Visibility" Value="Visible" />
+                        </Trigger>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="OuterCircle" Property="Stroke" Value="#FF3B6F8F" />
+                        </Trigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter Property="Foreground" Value="{DynamicResource Brush.Text.Disabled}" />
+                            <Setter TargetName="OuterCircle" Property="Stroke" Value="#FFCED5D9" />
+                            <Setter TargetName="InnerDot" Property="Fill" Value="#FFCED5D9" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style x:Key="ListView.Table.Container" TargetType="{x:Type Border}" BasedOn="{StaticResource Style.ListView.Table.Container}" />
+    <Style x:Key="ListView.Table.Header" TargetType="{x:Type Border}" BasedOn="{StaticResource Style.ListView.Table.Header}" />
+    <Style x:Key="ListView.Table.HeaderText" TargetType="{x:Type TextBlock}" BasedOn="{StaticResource Style.ListView.Table.HeaderText}" />
+    <Style x:Key="ListView.Table.GroupHeader" TargetType="{x:Type StackPanel}" BasedOn="{StaticResource Style.ListView.Table.GroupHeader}" />
+    <Style x:Key="ListView.Table.Separator" TargetType="{x:Type Border}" BasedOn="{StaticResource Style.ListView.Table.Separator}" />
+    <Style x:Key="ListView.Table.TopSection" TargetType="{x:Type StackPanel}" BasedOn="{StaticResource Style.ListView.Table.TopSection}" />
+    <Style x:Key="ListView.Table.FilterGrid" TargetType="{x:Type Grid}" BasedOn="{StaticResource Style.ListView.Table.FilterGrid}" />
+    <Style x:Key="ListView.Table.FilterColumn" TargetType="{x:Type StackPanel}" BasedOn="{StaticResource Style.ListView.Table.FilterColumn}" />
+    <Style x:Key="ListView.Table.FilterRadioRow" TargetType="{x:Type StackPanel}" BasedOn="{StaticResource Style.ListView.Table.FilterRadioRow}" />
+    <Style x:Key="ListView.Table.FilterRadioLabel" TargetType="{x:Type TextBlock}" BasedOn="{StaticResource Style.ListView.Table.FilterRadioLabel}" />
+    <Style x:Key="ListView.Table.FilterRadioButton" TargetType="{x:Type RadioButton}" BasedOn="{StaticResource Style.ListView.Table.FilterRadioButton}" />
+    <Style x:Key="ListView.Table.FilterComboBox" TargetType="{x:Type ComboBox}" BasedOn="{StaticResource Style.ListView.Table.FilterComboBox}" />
+    <Style x:Key="ListView.TableItem" TargetType="{x:Type ListViewItem}" BasedOn="{StaticResource Style.ListView.TableItem}" />
+    <Style x:Key="ListView.TableRowText" TargetType="{x:Type TextBlock}" BasedOn="{StaticResource Style.ListView.TableRowText}" />
+    <Style x:Key="ListView.Table.Bottom" TargetType="{x:Type Border}" BasedOn="{StaticResource Style.ListView.Table.Bottom}" />
+    <Style x:Key="ListView.Table.Footer" TargetType="{x:Type Border}" BasedOn="{StaticResource Style.ListView.Table.Footer}" />
+    <Style x:Key="ListView.Table.FooterInfoGroup" TargetType="{x:Type StackPanel}" BasedOn="{StaticResource Style.ListView.Table.FooterInfoGroup}" />
+    <Style x:Key="ListView.Table.FooterInfoIcon" TargetType="{x:Type Border}" BasedOn="{StaticResource Style.ListView.Table.FooterInfoIcon}" />
+    <Style x:Key="ListView.Table.FooterInfoText" TargetType="{x:Type TextBlock}" BasedOn="{StaticResource Style.ListView.Table.FooterInfoText}" />
+    <Style x:Key="ListView.Table.FooterButtonGroup" TargetType="{x:Type StackPanel}" BasedOn="{StaticResource Style.ListView.Table.FooterButtonGroup}" />
+    <Style x:Key="ListView.Table.FooterCombineButton" TargetType="{x:Type Button}" BasedOn="{StaticResource Style.ListView.Table.FooterCombineButton}" />
+    <Style x:Key="ListView.Table.RadioButton" TargetType="{x:Type RadioButton}" BasedOn="{StaticResource Style.ListView.Table.RadioButton}" />
+</ResourceDictionary>

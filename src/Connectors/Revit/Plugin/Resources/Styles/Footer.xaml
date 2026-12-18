@@ -1,0 +1,38 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="/Modularis.Revit.Mcp;component/Resources/Styles/Typography.xaml" />
+        <ResourceDictionary Source="/Modularis.Revit.Mcp;component/Resources/Styles/Buttons.xaml" />
+    </ResourceDictionary.MergedDictionaries>
+
+    <Style x:Key="Footer.InfoText" TargetType="{x:Type TextBlock}" BasedOn="{StaticResource Text.FooterInfo}">
+        <Setter Property="Foreground" Value="#3B6F8F" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
+
+    <Style x:Key="Footer.Container" TargetType="{x:Type Border}">
+        <Setter Property="Height" Value="38" />
+        <Setter Property="Background" Value="#FFF9FAFB" />
+        <Setter Property="BorderBrush" Value="{DynamicResource Brush.Border.Default}" />
+        <Setter Property="BorderThickness" Value="0,1,0,0" />
+        <Setter Property="CornerRadius" Value="{DynamicResource Radius.Window.Bottom}" />
+        <Setter Property="ClipToBounds" Value="True" />
+        <Setter Property="SnapsToDevicePixels" Value="True" />
+    </Style>
+
+    <Style x:Key="Footer.SecondaryButton"
+           TargetType="{x:Type Button}"
+           BasedOn="{StaticResource Button.Secondary.Compact}">
+        <Setter Property="MinWidth" Value="60" />
+        <Setter Property="Padding" Value="12,0" />
+        <Setter Property="Tag" Value="{StaticResource Button.CornerRadius.Default}" />
+    </Style>
+
+    <Style x:Key="Footer.PrimaryButton"
+           TargetType="{x:Type Button}"
+           BasedOn="{StaticResource Button.Primary.Compact}">
+        <Setter Property="MinWidth" Value="68" />
+        <Setter Property="Padding" Value="12,0" />
+        <Setter Property="Tag" Value="{StaticResource Button.CornerRadius.Default}" />
+    </Style>
+</ResourceDictionary>

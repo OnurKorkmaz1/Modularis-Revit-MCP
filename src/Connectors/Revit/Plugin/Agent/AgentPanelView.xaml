@@ -1,0 +1,1823 @@
+<UserControl x:Class="Modularis.Revit.Mcp.Agent.AgentPanelView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:agent="clr-namespace:Modularis.Revit.Mcp.Agent"
+             MinWidth="300"
+             Background="White"
+             FontFamily="Segoe UI Variable Text, Segoe UI, Inter"
+             FontSize="13"
+             Foreground="#1D1D1F"
+             UseLayoutRounding="True"
+             SnapsToDevicePixels="True"
+             TextOptions.TextFormattingMode="Display"
+             TextOptions.TextRenderingMode="ClearType">
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="/Modularis.Revit.Mcp;component/Resources/Themes/LightTheme.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+
+            <BooleanToVisibilityConverter x:Key="BoolToVisibility" />
+            <agent:InverseBoolToVisibilityConverter x:Key="InverseBoolToVisibility" />
+            <agent:TextToVisibilityConverter x:Key="TextToVisibility" />
+            <agent:EqualsToVisibilityConverter x:Key="EqualsToVisibility" />
+            <agent:EqualsConverter x:Key="Equals" />
+
+            <!-- ============ Renkler (v2 tasarımıyla aynı) ============ -->
+            <SolidColorBrush x:Key="C.Ink" Color="#1D1D1F" />
+            <SolidColorBrush x:Key="C.Ink2" Color="#6E6E73" />
+            <SolidColorBrush x:Key="C.Ink3" Color="#8E8E93" />
+            <SolidColorBrush x:Key="C.Ink4" Color="#AEAEB2" />
+            <SolidColorBrush x:Key="C.Line" Color="#E5E5EA" />
+            <SolidColorBrush x:Key="C.LineStrong" Color="#D2D2D7" />
+            <SolidColorBrush x:Key="C.Surface" Color="#F2F2F7" />
+            <SolidColorBrush x:Key="C.Surface2" Color="#F5F5F7" />
+            <SolidColorBrush x:Key="C.Strip" Color="#FFFFFF" />
+            <SolidColorBrush x:Key="C.Accent" Color="#007AFF" />
+            <SolidColorBrush x:Key="C.AccentSoft" Color="#EAF3FF" />
+            <SolidColorBrush x:Key="C.AccentInk" Color="#0062CC" />
+            <SolidColorBrush x:Key="C.AccentRing" Color="#D6E8FF" />
+            <SolidColorBrush x:Key="C.AmberInk" Color="#1D1D1F" />
+            <SolidColorBrush x:Key="C.AmberLine" Color="#E5E5EA" />
+            <SolidColorBrush x:Key="C.AmberBg" Color="#FFFFFF" />
+            <SolidColorBrush x:Key="C.Success" Color="#067647" />
+            <SolidColorBrush x:Key="C.Danger" Color="#B42318" />
+            <SolidColorBrush x:Key="C.DangerSoft" Color="#FEF3F2" />
+            <SolidColorBrush x:Key="C.Warn" Color="#B54708" />
+            <SolidColorBrush x:Key="C.WarnSoft" Color="#FFF6ED" />
+
+            <!-- Yanıt metni (MarkdownView) bu anahtarları kullanır: panel renklerine eşitlenir -->
+            <SolidColorBrush x:Key="Brush.Text.Primary" Color="#1D1D1F" />
+            <SolidColorBrush x:Key="Brush.Text.Secondary" Color="#6E6E73" />
+            <SolidColorBrush x:Key="Brush.Text.Link" Color="#007AFF" />
+            <SolidColorBrush x:Key="Brush.Border.Subtle" Color="#E5E5EA" />
+            <SolidColorBrush x:Key="Brush.Border.Strong" Color="#D2D2D7" />
+            <SolidColorBrush x:Key="Brush.Background.Subtle" Color="#F5F5F7" />
+
+            <!-- ============ İkonlar: Phosphor Icons (MIT, © Phosphor Icons), 256x256 dolgulu ============ -->
+            <Geometry x:Key="Ic.Clock">F1 M136,80v43.47l36.12,21.67a8,8,0,0,1-8.24,13.72l-40-24A8,8,0,0,1,120,128V80a8,8,0,0,1,16,0Zm-8-48A95.44,95.44,0,0,0,60.08,60.15C52.81,67.51,46.35,74.59,40,82V64a8,8,0,0,0-16,0v40a8,8,0,0,0,8,8H72a8,8,0,0,0,0-16H49c7.15-8.42,14.27-16.35,22.39-24.57a80,80,0,1,1,1.66,114.75,8,8,0,1,0-11,11.64A96,96,0,1,0,128,32Z</Geometry>
+            <Geometry x:Key="Ic.NotePencil">F1 M229.66,58.34l-32-32a8,8,0,0,0-11.32,0l-96,96A8,8,0,0,0,88,128v32a8,8,0,0,0,8,8h32a8,8,0,0,0,5.66-2.34l96-96A8,8,0,0,0,229.66,58.34ZM124.69,152H104V131.31l64-64L188.69,88ZM200,76.69,179.31,56,192,43.31,212.69,64ZM224,128v80a16,16,0,0,1-16,16H48a16,16,0,0,1-16-16V48A16,16,0,0,1,48,32h80a8,8,0,0,1,0,16H48V208H208V128a8,8,0,0,1,16,0Z</Geometry>
+            <Geometry x:Key="Ic.Sliders">F1 M40,88H73a32,32,0,0,0,62,0h81a8,8,0,0,0,0-16H135a32,32,0,0,0-62,0H40a8,8,0,0,0,0,16Zm64-24A16,16,0,1,1,88,80,16,16,0,0,1,104,64ZM216,168H199a32,32,0,0,0-62,0H40a8,8,0,0,0,0,16h97a32,32,0,0,0,62,0h17a8,8,0,0,0,0-16Zm-48,24a16,16,0,1,1,16-16A16,16,0,0,1,168,192Z</Geometry>
+            <Geometry x:Key="Ic.File">F1 M213.66,82.34l-56-56A8,8,0,0,0,152,24H56A16,16,0,0,0,40,40V216a16,16,0,0,0,16,16H200a16,16,0,0,0,16-16V88A8,8,0,0,0,213.66,82.34ZM160,51.31,188.69,80H160ZM200,216H56V40h88V88a8,8,0,0,0,8,8h48V216Zm-32-80a8,8,0,0,1-8,8H96a8,8,0,0,1,0-16h64A8,8,0,0,1,168,136Zm0,32a8,8,0,0,1-8,8H96a8,8,0,0,1,0-16h64A8,8,0,0,1,168,168Z</Geometry>
+            <Geometry x:Key="Ic.Frame">F1 M200,80v32a8,8,0,0,1-16,0V88H160a8,8,0,0,1,0-16h32A8,8,0,0,1,200,80ZM96,168H72V144a8,8,0,0,0-16,0v32a8,8,0,0,0,8,8H96a8,8,0,0,0,0-16ZM232,56V200a16,16,0,0,1-16,16H40a16,16,0,0,1-16-16V56A16,16,0,0,1,40,40H216A16,16,0,0,1,232,56ZM216,200V56H40V200H216Z</Geometry>
+            <Geometry x:Key="Ic.Cursor">F1 M88,24V16a8,8,0,0,1,16,0v8a8,8,0,0,1-16,0ZM16,104h8a8,8,0,0,0,0-16H16a8,8,0,0,0,0,16ZM124.42,39.16a8,8,0,0,0,10.74-3.58l8-16a8,8,0,0,0-14.31-7.16l-8,16A8,8,0,0,0,124.42,39.16Zm-96,81.69-16,8a8,8,0,0,0,7.16,14.31l16-8a8,8,0,1,0-7.16-14.31ZM219.31,184a16,16,0,0,1,0,22.63l-12.68,12.68a16,16,0,0,1-22.63,0L132.7,168,115,214.09c0,.1-.08.21-.13.32a15.83,15.83,0,0,1-14.6,9.59l-.79,0a15.83,15.83,0,0,1-14.41-11L32.8,52.92A16,16,0,0,1,52.92,32.8L213,85.07a16,16,0,0,1,1.41,29.8l-.32.13L168,132.69ZM208,195.31,156.69,144h0a16,16,0,0,1,4.93-26l.32-.14,45.95-17.64L48,48l52.2,159.86,17.65-46c0-.11.08-.22.13-.33a16,16,0,0,1,11.69-9.34,16.72,16.72,0,0,1,3-.28,16,16,0,0,1,11.3,4.69L195.31,208Z</Geometry>
+            <Geometry x:Key="Ic.Undo">F1 M224,128a96,96,0,0,1-94.71,96H128A95.38,95.38,0,0,1,62.1,197.8a8,8,0,0,1,11-11.63A80,80,0,1,0,71.43,71.39a3.07,3.07,0,0,1-.26.25L44.59,96H72a8,8,0,0,1,0,16H24a8,8,0,0,1-8-8V56a8,8,0,0,1,16,0V85.8L60.25,60A96,96,0,0,1,224,128Z</Geometry>
+            <Geometry x:Key="Ic.X">F1 M208.49,191.51a12,12,0,0,1-17,17L128,145,64.49,208.49a12,12,0,0,1-17-17L111,128,47.51,64.49a12,12,0,0,1,17-17L128,111l63.51-63.52a12,12,0,0,1,17,17L145,128Z</Geometry>
+            <Geometry x:Key="Ic.CaretDown">F1 M216.49,104.49l-80,80a12,12,0,0,1-17,0l-80-80a12,12,0,0,1,17-17L128,159l71.51-71.52a12,12,0,0,1,17,17Z</Geometry>
+            <Geometry x:Key="Ic.ArrowUp">F1 M208.49,120.49a12,12,0,0,1-17,0L140,69V216a12,12,0,0,1-24,0V69L64.49,120.49a12,12,0,0,1-17-17l72-72a12,12,0,0,1,17,0l72,72A12,12,0,0,1,208.49,120.49Z</Geometry>
+            <Geometry x:Key="Ic.ArrowDown">F1 M208.49,152.49l-72,72a12,12,0,0,1-17,0l-72-72a12,12,0,0,1,17-17L116,187V40a12,12,0,0,1,24,0V187l51.51-51.52a12,12,0,0,1,17,17Z</Geometry>
+            <Geometry x:Key="Ic.Stop">F1 M216,56V200a16,16,0,0,1-16,16H56a16,16,0,0,1-16-16V56A16,16,0,0,1,56,40H200A16,16,0,0,1,216,56Z</Geometry>
+            <Geometry x:Key="Ic.Check">F1 M232.49,80.49l-128,128a12,12,0,0,1-17,0l-56-56a12,12,0,1,1,17-17L96,183,215.51,63.51a12,12,0,0,1,17,17Z</Geometry>
+            <Geometry x:Key="Ic.CheckCircle">F1 M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm45.66,85.66-56,56a8,8,0,0,1-11.32,0l-24-24a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35a8,8,0,0,1,11.32,11.32Z</Geometry>
+            <Geometry x:Key="Ic.Warning">F1 M236.8,188.09,149.35,36.22h0a24.76,24.76,0,0,0-42.7,0L19.2,188.09a23.51,23.51,0,0,0,0,23.72A24.35,24.35,0,0,0,40.55,224h174.9a24.35,24.35,0,0,0,21.33-12.19A23.51,23.51,0,0,0,236.8,188.09ZM222.93,203.8a8.5,8.5,0,0,1-7.48,4.2H40.55a8.5,8.5,0,0,1-7.48-4.2,7.59,7.59,0,0,1,0-7.72L120.52,44.21a8.75,8.75,0,0,1,15,0l87.45,151.87A7.59,7.59,0,0,1,222.93,203.8ZM120,144V104a8,8,0,0,1,16,0v40a8,8,0,0,1-16,0Zm20,36a12,12,0,1,1-12-12A12,12,0,0,1,140,180Z</Geometry>
+            <Geometry x:Key="Ic.WarningCircle">F1 M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm0,192a88,88,0,1,1,88-88A88.1,88.1,0,0,1,128,216Zm-8-80V80a8,8,0,0,1,16,0v56a8,8,0,0,1-16,0Zm20,36a12,12,0,1,1-12-12A12,12,0,0,1,140,172Z</Geometry>
+            <Geometry x:Key="Ic.ListChecks">F1 M224,128a8,8,0,0,1-8,8H128a8,8,0,0,1,0-16h88A8,8,0,0,1,224,128ZM128,72h88a8,8,0,0,0,0-16H128a8,8,0,0,0,0,16Zm88,112H128a8,8,0,0,0,0,16h88a8,8,0,0,0,0-16ZM82.34,42.34,56,68.69,45.66,58.34A8,8,0,0,0,34.34,69.66l16,16a8,8,0,0,0,11.32,0l32-32A8,8,0,0,0,82.34,42.34Zm0,64L56,132.69,45.66,122.34a8,8,0,0,0-11.32,11.32l16,16a8,8,0,0,0,11.32,0l32-32a8,8,0,0,0-11.32-11.32Zm0,64L56,196.69,45.66,186.34a8,8,0,0,0-11.32,11.32l16,16a8,8,0,0,0,11.32,0l32-32a8,8,0,0,0-11.32-11.32Z</Geometry>
+            <Geometry x:Key="Ic.Ruler">F1 M235.32,73.37,182.63,20.69a16,16,0,0,0-22.63,0L20.68,160a16,16,0,0,0,0,22.63l52.69,52.68a16,16,0,0,0,22.63,0L235.32,96A16,16,0,0,0,235.32,73.37ZM84.68,224,32,171.31l32-32,26.34,26.35a8,8,0,0,0,11.32-11.32L75.31,128,96,107.31l26.34,26.35a8,8,0,0,0,11.32-11.32L107.31,96,128,75.31l26.34,26.35a8,8,0,0,0,11.32-11.32L139.31,64l32-32L224,84.69Z</Geometry>
+            <Geometry x:Key="Ic.Tag">F1 M243.31,136,144,36.69A15.86,15.86,0,0,0,132.69,32H40a8,8,0,0,0-8,8v92.69A15.86,15.86,0,0,0,36.69,144L136,243.31a16,16,0,0,0,22.63,0l84.68-84.68a16,16,0,0,0,0-22.63Zm-96,96L48,132.69V48h84.69L232,147.31ZM96,84A12,12,0,1,1,84,72,12,12,0,0,1,96,84Z</Geometry>
+            <Geometry x:Key="Ic.Door">F1 M232,216H208V40a16,16,0,0,0-16-16H64A16,16,0,0,0,48,40V216H24a8,8,0,0,0,0,16H232a8,8,0,0,0,0-16ZM64,40H192V216H64Zm104,92a12,12,0,1,1-12-12A12,12,0,0,1,168,132Z</Geometry>
+            <Geometry x:Key="Ic.Files">F1 M213.66,66.34l-40-40A8,8,0,0,0,168,24H88A16,16,0,0,0,72,40V56H56A16,16,0,0,0,40,72V216a16,16,0,0,0,16,16H168a16,16,0,0,0,16-16V200h16a16,16,0,0,0,16-16V72A8,8,0,0,0,213.66,66.34ZM168,216H56V72h76.69L168,107.31v84.53c0,.06,0,.11,0,.16s0,.1,0,.16V216Zm32-32H184V104a8,8,0,0,0-2.34-5.66l-40-40A8,8,0,0,0,136,56H88V40h76.69L200,75.31Zm-56-32a8,8,0,0,1-8,8H88a8,8,0,0,1,0-16h48A8,8,0,0,1,144,152Zm0,32a8,8,0,0,1-8,8H88a8,8,0,0,1,0-16h48A8,8,0,0,1,144,184Z</Geometry>
+            <Geometry x:Key="Ic.Pencil">F1 M227.31,73.37,182.63,28.68a16,16,0,0,0-22.63,0L36.69,152A15.86,15.86,0,0,0,32,163.31V208a16,16,0,0,0,16,16H92.69A15.86,15.86,0,0,0,104,219.31L227.31,96a16,16,0,0,0,0-22.63ZM92.69,208H48V163.31l88-88L180.69,120ZM192,108.68,147.31,64l24-24L216,84.68Z</Geometry>
+            <Geometry x:Key="Ic.Copy">F1 M216,32H88a8,8,0,0,0-8,8V80H40a8,8,0,0,0-8,8V216a8,8,0,0,0,8,8H168a8,8,0,0,0,8-8V176h40a8,8,0,0,0,8-8V40A8,8,0,0,0,216,32ZM160,208H48V96H160Zm48-48H176V88a8,8,0,0,0-8-8H96V48H208Z</Geometry>
+            <Geometry x:Key="Ic.Stack">F1 M230.91,172A8,8,0,0,1,228,182.91l-96,56a8,8,0,0,1-8.06,0l-96-56A8,8,0,0,1,36,169.09l92,53.65,92-53.65A8,8,0,0,1,230.91,172ZM220,121.09l-92,53.65L36,121.09A8,8,0,0,0,28,134.91l96,56a8,8,0,0,0,8.06,0l96-56A8,8,0,1,0,220,121.09ZM24,80a8,8,0,0,1,4-6.91l96-56a8,8,0,0,1,8.06,0l96,56a8,8,0,0,1,0,13.82l-96,56a8,8,0,0,1-8.06,0l-96-56A8,8,0,0,1,24,80Zm23.88,0L128,126.74,208.12,80,128,33.26Z</Geometry>
+
+            <Style x:Key="Ic" TargetType="Path">
+                <Setter Property="Stretch" Value="Uniform" />
+                <Setter Property="Width" Value="16" />
+                <Setter Property="Height" Value="16" />
+                <Setter Property="Fill" Value="{StaticResource C.Ink3}" />
+                <Setter Property="VerticalAlignment" Value="Center" />
+            </Style>
+
+            <!-- Başlık ikon düğmesi: Tag = geometri -->
+            <Style x:Key="B.Icon" TargetType="ButtonBase">
+                <Setter Property="Width" Value="30" />
+                <Setter Property="Height" Value="30" />
+                <Setter Property="Cursor" Value="Hand" />
+                <Setter Property="Focusable" Value="False" />
+                <Setter Property="Background" Value="Transparent" />
+                <Setter Property="Foreground" Value="{StaticResource C.Ink2}" />
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="ButtonBase">
+                            <Border x:Name="Box" Background="{TemplateBinding Background}" CornerRadius="6">
+                                <Path Style="{StaticResource Ic}" Width="17" Height="17" HorizontalAlignment="Center"
+                                      Data="{Binding Tag, RelativeSource={RelativeSource TemplatedParent}}"
+                                      Fill="{TemplateBinding Foreground}" />
+                            </Border>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter TargetName="Box" Property="Background" Value="{StaticResource C.Surface}" />
+                                    <Setter Property="Foreground" Value="{StaticResource C.Ink}" />
+                                </Trigger>
+                                <Trigger Property="IsEnabled" Value="False">
+                                    <Setter Property="Opacity" Value="0.4" />
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+
+            <!-- Satır (öneriler, ayar satırları) -->
+            <Style x:Key="B.Row" TargetType="Button">
+                <Setter Property="Cursor" Value="Hand" />
+                <Setter Property="Focusable" Value="False" />
+                <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+                <Setter Property="Background" Value="Transparent" />
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="Button">
+                            <Border x:Name="Box" Padding="{TemplateBinding Padding}" Background="{TemplateBinding Background}" CornerRadius="6">
+                                <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="Center" />
+                            </Border>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter TargetName="Box" Property="Background" Value="{StaticResource C.Surface2}" />
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+
+            <!-- Düğme: çerçeveli -->
+            <Style x:Key="T.Input" TargetType="TextBox">
+                <Setter Property="FontSize" Value="12" />
+                <Setter Property="Foreground" Value="{StaticResource C.Ink}" />
+                <Setter Property="CaretBrush" Value="{StaticResource C.Ink}" />
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="TextBox">
+                            <Border x:Name="Box" CornerRadius="8" BorderThickness="1" BorderBrush="{StaticResource C.LineStrong}" Background="White" Padding="8,5">
+                                <ScrollViewer x:Name="PART_ContentHost" Focusable="False" />
+                            </Border>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsKeyboardFocused" Value="True">
+                                    <Setter TargetName="Box" Property="BorderBrush" Value="{StaticResource C.Accent}" />
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+
+            <Style x:Key="B.Btn" TargetType="Button">
+                <Setter Property="Cursor" Value="Hand" />
+                <Setter Property="Focusable" Value="False" />
+                <Setter Property="Height" Value="28" />
+                <Setter Property="Padding" Value="10,0" />
+                <Setter Property="FontSize" Value="12" />
+                <Setter Property="FontWeight" Value="Medium" />
+                <Setter Property="Foreground" Value="{StaticResource C.Ink}" />
+                <Setter Property="Background" Value="White" />
+                <Setter Property="BorderBrush" Value="{StaticResource C.LineStrong}" />
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="Button">
+                            <Border x:Name="Box" Padding="{TemplateBinding Padding}" CornerRadius="8" BorderThickness="1"
+                                    Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}">
+                                <ContentPresenter VerticalAlignment="Center" HorizontalAlignment="Center" />
+                            </Border>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter TargetName="Box" Property="Background" Value="{StaticResource C.Surface2}" />
+                                </Trigger>
+                                <Trigger Property="IsEnabled" Value="False">
+                                    <Setter Property="Opacity" Value="0.5" />
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+            <Style x:Key="B.Primary" TargetType="Button" BasedOn="{StaticResource B.Btn}">
+                <Setter Property="Foreground" Value="White" />
+                <Setter Property="Background" Value="{StaticResource C.Accent}" />
+                <Setter Property="BorderBrush" Value="{StaticResource C.Accent}" />
+            </Style>
+            <Style x:Key="B.Ghost" TargetType="Button" BasedOn="{StaticResource B.Btn}">
+                <Setter Property="Padding" Value="6,0" />
+                <Setter Property="Foreground" Value="{StaticResource C.Ink2}" />
+                <Setter Property="Background" Value="Transparent" />
+                <Setter Property="BorderBrush" Value="Transparent" />
+            </Style>
+
+            <!-- Bölümlü seçici öğesi (Ask/Edit/Auto, S/M/L) -->
+            <Style x:Key="B.Seg" TargetType="ToggleButton">
+                <Setter Property="Cursor" Value="Hand" />
+                <Setter Property="Focusable" Value="False" />
+                <Setter Property="Height" Value="22" />
+                <Setter Property="MinWidth" Value="28" />
+                <Setter Property="Padding" Value="9,0" />
+                <Setter Property="FontSize" Value="11" />
+                <Setter Property="FontWeight" Value="Medium" />
+                <Setter Property="Foreground" Value="{StaticResource C.Ink3}" />
+                <Setter Property="Background" Value="Transparent" />
+                <Setter Property="BorderBrush" Value="Transparent" />
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="ToggleButton">
+                            <Border Padding="{TemplateBinding Padding}" CornerRadius="6" BorderThickness="1"
+                                    Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}">
+                                <ContentPresenter VerticalAlignment="Center" HorizontalAlignment="Center" />
+                            </Border>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+                <Style.Triggers>
+                    <Trigger Property="IsMouseOver" Value="True">
+                        <Setter Property="Foreground" Value="{StaticResource C.Ink}" />
+                    </Trigger>
+                    <Trigger Property="IsChecked" Value="True">
+                        <Setter Property="Background" Value="White" />
+                        <Setter Property="BorderBrush" Value="{StaticResource C.Line}" />
+                        <Setter Property="Foreground" Value="{StaticResource C.Ink}" />
+                    </Trigger>
+                </Style.Triggers>
+            </Style>
+            <!-- Mod öğesi: Edit mavi, Auto amber -->
+            <Style x:Key="B.ModeSeg" TargetType="ToggleButton" BasedOn="{StaticResource B.Seg}">
+                <Style.Triggers>
+                    <MultiDataTrigger>
+                        <MultiDataTrigger.Conditions>
+                            <Condition Binding="{Binding IsChecked, RelativeSource={RelativeSource Self}}" Value="True" />
+                            <Condition Binding="{Binding Mode}" Value="Edit" />
+                        </MultiDataTrigger.Conditions>
+                        <Setter Property="Foreground" Value="{StaticResource C.Ink}" />
+                    </MultiDataTrigger>
+                    <MultiDataTrigger>
+                        <MultiDataTrigger.Conditions>
+                            <Condition Binding="{Binding IsChecked, RelativeSource={RelativeSource Self}}" Value="True" />
+                            <Condition Binding="{Binding Mode}" Value="Full" />
+                        </MultiDataTrigger.Conditions>
+                        <Setter Property="Foreground" Value="{StaticResource C.Ink}" />
+                    </MultiDataTrigger>
+                </Style.Triggers>
+            </Style>
+
+            <!-- Ask / Edit / Auto seçici: yazma alanında ve ayarlarda aynı -->
+            <DataTemplate x:Key="ModeSegments">
+                <Border Background="#EEEEF0" CornerRadius="8" Padding="2" HorizontalAlignment="Left">
+                    <ItemsControl ItemsSource="{Binding Modes}">
+                        <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <StackPanel Orientation="Horizontal" />
+                            </ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <ToggleButton Style="{StaticResource B.ModeSeg}" Content="{Binding ShortTitle}" Margin="0,0,2,0"
+                                              ToolTip="{Binding Description}" Click="ModeItem_OnClick">
+                                    <ToggleButton.IsChecked>
+                                        <MultiBinding Converter="{StaticResource Equals}" Mode="OneWay">
+                                            <Binding />
+                                            <Binding Path="DataContext.SelectedMode" RelativeSource="{RelativeSource AncestorType=UserControl}" />
+                                        </MultiBinding>
+                                    </ToggleButton.IsChecked>
+                                </ToggleButton>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </Border>
+            </DataTemplate>
+
+            <!-- Anahtar -->
+            <Style x:Key="B.Switch" TargetType="ToggleButton">
+                <Setter Property="Cursor" Value="Hand" />
+                <Setter Property="Focusable" Value="False" />
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="ToggleButton">
+                            <Border x:Name="Track" Width="30" Height="18" CornerRadius="9" Background="{StaticResource C.LineStrong}">
+                                <Ellipse x:Name="Knob" Width="14" Height="14" Fill="White" HorizontalAlignment="Left" Margin="2,0" />
+                            </Border>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsChecked" Value="True">
+                                    <Setter TargetName="Track" Property="Background" Value="{StaticResource C.Ink}" />
+                                    <Setter TargetName="Knob" Property="HorizontalAlignment" Value="Right" />
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+
+            <!-- Yükleniyor halkası -->
+            <Style x:Key="B.Spinner" TargetType="ContentControl">
+                <Setter Property="Width" Value="12" />
+                <Setter Property="Height" Value="12" />
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="ContentControl">
+                            <!-- Animasyon isim kullanmadan dönen öğenin kendi tetikleyicisinde: şablon isim alanı sorunu olmaz -->
+                            <Grid RenderTransformOrigin="0.5,0.5">
+                                <Grid.RenderTransform>
+                                    <RotateTransform />
+                                </Grid.RenderTransform>
+                                <Grid.Triggers>
+                                    <EventTrigger RoutedEvent="FrameworkElement.Loaded">
+                                        <BeginStoryboard>
+                                            <Storyboard>
+                                                <DoubleAnimation Storyboard.TargetProperty="(UIElement.RenderTransform).(RotateTransform.Angle)"
+                                                                 From="0" To="360" Duration="0:0:0.9" RepeatBehavior="Forever" />
+                                            </Storyboard>
+                                        </BeginStoryboard>
+                                    </EventTrigger>
+                                </Grid.Triggers>
+                                <Ellipse Stroke="{StaticResource C.AccentRing}" StrokeThickness="1.5" />
+                                <Path Data="M6,0.75 A5.25,5.25 0 0 1 11.25,6" Stroke="{StaticResource C.Accent}" StrokeThickness="1.5"
+                                      StrokeStartLineCap="Round" StrokeEndLineCap="Round" />
+                            </Grid>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+
+            <!-- Model check: durum paleti (iyi / dikkat / kritik), ince sayaç çubuğu, karo ve çip stilleri -->
+            <SolidColorBrush x:Key="Ck.Indigo" Color="#4F46E5" />
+            <SolidColorBrush x:Key="Ck.IndigoSoft" Color="#EEF0FF" />
+            <SolidColorBrush x:Key="Ck.Track" Color="#ECEEFB" />
+            <SolidColorBrush x:Key="Ck.Ok" Color="#0AAC23" />
+            <SolidColorBrush x:Key="Ck.Warn" Color="#FBB315" />
+            <SolidColorBrush x:Key="Ck.Fail" Color="#DC3C3D" />
+            <SolidColorBrush x:Key="Ck.TrackOk" Color="#D3EFD8" />
+            <SolidColorBrush x:Key="Ck.TrackWarn" Color="#FDEBC4" />
+            <SolidColorBrush x:Key="Ck.TrackFail" Color="#F6D3D3" />
+            <SolidColorBrush x:Key="Ck.Sel" Color="#F5F9FF" />
+            <SolidColorBrush x:Key="Ck.SelLine" Color="#BBD7FA" />
+            <SolidColorBrush x:Key="Ck.Gain" Color="#087A18" />
+
+            <Style x:Key="B.Meter" TargetType="ProgressBar">
+                <Setter Property="Height" Value="6" />
+                <Setter Property="Minimum" Value="0" />
+                <Setter Property="Maximum" Value="1" />
+                <Setter Property="Foreground" Value="{StaticResource Ck.Ok}" />
+                <Setter Property="Background" Value="{StaticResource Ck.TrackOk}" />
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="ProgressBar">
+                            <Grid>
+                                <Border x:Name="PART_Track" CornerRadius="3" Background="{TemplateBinding Background}" />
+                                <Border x:Name="PART_Indicator" CornerRadius="3" Background="{TemplateBinding Foreground}" HorizontalAlignment="Left" />
+                            </Grid>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+                <Style.Triggers>
+                    <DataTrigger Binding="{Binding Status}" Value="warn">
+                        <Setter Property="Foreground" Value="{StaticResource Ck.Warn}" />
+                        <Setter Property="Background" Value="{StaticResource Ck.TrackWarn}" />
+                    </DataTrigger>
+                    <DataTrigger Binding="{Binding Status}" Value="fail">
+                        <Setter Property="Foreground" Value="{StaticResource Ck.Fail}" />
+                        <Setter Property="Background" Value="{StaticResource Ck.TrackFail}" />
+                    </DataTrigger>
+                </Style.Triggers>
+            </Style>
+
+            <!-- Genel skor çubuğu: durum CheckScoreStatus'tan gelir -->
+            <Style x:Key="Ck.ScoreMeter" TargetType="ProgressBar" BasedOn="{StaticResource B.Meter}">
+                <Style.Triggers>
+                    <DataTrigger Binding="{Binding CheckScoreStatus}" Value="warn">
+                        <Setter Property="Foreground" Value="{StaticResource Ck.Warn}" />
+                        <Setter Property="Background" Value="{StaticResource Ck.TrackWarn}" />
+                    </DataTrigger>
+                    <DataTrigger Binding="{Binding CheckScoreStatus}" Value="fail">
+                        <Setter Property="Foreground" Value="{StaticResource Ck.Fail}" />
+                        <Setter Property="Background" Value="{StaticResource Ck.TrackFail}" />
+                    </DataTrigger>
+                </Style.Triggers>
+            </Style>
+
+            <!-- Durum ikonu: renk tek başına anlam taşımasın diye şekil de değişir (daire-tik / üçgen / ünlem) -->
+            <Style x:Key="Ck.StatusIcon" TargetType="Path" BasedOn="{StaticResource Ic}">
+                <Setter Property="Width" Value="13" />
+                <Setter Property="Height" Value="13" />
+                <Setter Property="Data" Value="{StaticResource Ic.CheckCircle}" />
+                <Setter Property="Fill" Value="{StaticResource Ck.Ok}" />
+                <Style.Triggers>
+                    <DataTrigger Binding="{Binding Status}" Value="warn">
+                        <Setter Property="Data" Value="{StaticResource Ic.Warning}" />
+                        <Setter Property="Fill" Value="{StaticResource Ck.Warn}" />
+                    </DataTrigger>
+                    <DataTrigger Binding="{Binding Status}" Value="fail">
+                        <Setter Property="Data" Value="{StaticResource Ic.WarningCircle}" />
+                        <Setter Property="Fill" Value="{StaticResource Ck.Fail}" />
+                    </DataTrigger>
+                </Style.Triggers>
+            </Style>
+
+            <Style x:Key="Ck.ScoreIcon" TargetType="Path" BasedOn="{StaticResource Ck.StatusIcon}">
+                <Style.Triggers>
+                    <DataTrigger Binding="{Binding CheckScoreStatus}" Value="warn">
+                        <Setter Property="Data" Value="{StaticResource Ic.Warning}" />
+                        <Setter Property="Fill" Value="{StaticResource Ck.Warn}" />
+                    </DataTrigger>
+                    <DataTrigger Binding="{Binding CheckScoreStatus}" Value="fail">
+                        <Setter Property="Data" Value="{StaticResource Ic.WarningCircle}" />
+                        <Setter Property="Fill" Value="{StaticResource Ck.Fail}" />
+                    </DataTrigger>
+                </Style.Triggers>
+            </Style>
+
+            <!-- Kontrol karosu -->
+            <Style x:Key="Ck.Tile" TargetType="Button">
+                <Setter Property="Cursor" Value="Hand" />
+                <Setter Property="Focusable" Value="False" />
+                <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="Button">
+                            <Border x:Name="Box" Background="White" BorderBrush="{StaticResource C.Line}" BorderThickness="1" CornerRadius="8" Padding="8,6,8,7">
+                                <ContentPresenter />
+                            </Border>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter TargetName="Box" Property="BorderBrush" Value="{StaticResource C.LineStrong}" />
+                                </Trigger>
+                                <DataTrigger Binding="{Binding IsSelected}" Value="True">
+                                    <Setter TargetName="Box" Property="BorderBrush" Value="{StaticResource C.Accent}" />
+                                    <Setter TargetName="Box" Property="Background" Value="{StaticResource Ck.Sel}" />
+                                </DataTrigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+
+            <!-- Süzgeç çipi -->
+            <Style x:Key="Ck.Chip" TargetType="Button">
+                <Setter Property="Cursor" Value="Hand" />
+                <Setter Property="Focusable" Value="False" />
+                <Setter Property="FontSize" Value="11" />
+                <Setter Property="FontWeight" Value="Medium" />
+                <Setter Property="Foreground" Value="{StaticResource C.Ink}" />
+                <Setter Property="Background" Value="White" />
+                <Setter Property="BorderBrush" Value="{StaticResource C.Line}" />
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="Button">
+                            <Border Height="24" Padding="9,0" CornerRadius="12" BorderThickness="1"
+                                    Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}">
+                                <ContentPresenter VerticalAlignment="Center" />
+                            </Border>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+
+            <!-- İnce ilerleme çubuğu -->
+            <Style x:Key="B.Progress" TargetType="ProgressBar">
+                <Setter Property="Height" Value="2" />
+                <Setter Property="Minimum" Value="0" />
+                <Setter Property="Maximum" Value="1" />
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="ProgressBar">
+                            <Grid>
+                                <Border x:Name="PART_Track" CornerRadius="1" Background="{StaticResource C.Surface}" />
+                                <Border x:Name="PART_Indicator" CornerRadius="1" Background="{StaticResource C.Accent}" HorizontalAlignment="Left" />
+                            </Grid>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+
+            <!-- Kenarlıksız aç/kapa (zaman çizgisi satırı) -->
+            <Style x:Key="B.Bare" TargetType="ToggleButton">
+                <Setter Property="Cursor" Value="Hand" />
+                <Setter Property="Focusable" Value="False" />
+                <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="ToggleButton">
+                            <Border Background="Transparent">
+                                <ContentPresenter HorizontalAlignment="Stretch" />
+                            </Border>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+
+            <Style x:Key="T.Label" TargetType="TextBlock">
+                <Setter Property="FontSize" Value="11" />
+                <Setter Property="LineHeight" Value="16" />
+                <Setter Property="FontWeight" Value="Medium" />
+                <Setter Property="Foreground" Value="{StaticResource C.Ink3}" />
+            </Style>
+            <Style x:Key="T.Sub" TargetType="TextBlock">
+                <Setter Property="FontSize" Value="11" />
+                <Setter Property="LineHeight" Value="16" />
+                <Setter Property="TextWrapping" Value="Wrap" />
+                <Setter Property="Foreground" Value="{StaticResource C.Ink3}" />
+            </Style>
+
+            <!-- Zaman çizgisi noktası: durumlar tetikleyicilerle değişir -->
+            <Style x:Key="Dot" TargetType="Ellipse">
+                <Setter Property="Width" Value="7" />
+                <Setter Property="Height" Value="7" />
+                <Setter Property="Fill" Value="White" />
+                <Setter Property="Stroke" Value="{StaticResource C.LineStrong}" />
+                <Setter Property="StrokeThickness" Value="1.5" />
+                <Setter Property="HorizontalAlignment" Value="Center" />
+                <Setter Property="VerticalAlignment" Value="Center" />
+            </Style>
+
+            <!-- ============ Sohbet öğeleri ============ -->
+
+            <DataTemplate DataType="{x:Type agent:ChatUserItem}">
+                <StackPanel Margin="48,4,0,10" HorizontalAlignment="Right">
+                    <Border Padding="13,8" HorizontalAlignment="Right" CornerRadius="18" Background="{StaticResource C.Surface}">
+                        <TextBlock Text="{Binding Text}" TextWrapping="Wrap" FontSize="13" LineHeight="20" Foreground="{StaticResource C.Ink}" />
+                    </Border>
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,4,2,0"
+                                Visibility="{Binding ContextLabel, Converter={StaticResource TextToVisibility}}">
+                        <Path Style="{StaticResource Ic}" Data="{StaticResource Ic.Cursor}" Width="11" Height="11" Margin="0,0,4,0" />
+                        <TextBlock Text="{Binding ContextLabel}" FontSize="11" Foreground="{StaticResource C.Ink3}" />
+                    </StackPanel>
+                    <Button Click="EditPrompt_OnClick" Style="{StaticResource B.Ghost}" Height="22" FontSize="11" HorizontalAlignment="Right"
+                            Margin="0,2,-4,0" ToolTip="Edit this message and send it again">
+                        <StackPanel Orientation="Horizontal">
+                            <Path Style="{StaticResource Ic}" Data="{StaticResource Ic.Pencil}" Width="11" Height="11" Margin="0,0,4,0" />
+                            <TextBlock Text="Edit" />
+                        </StackPanel>
+                    </Button>
+                </StackPanel>
+            </DataTemplate>
+
+            <DataTemplate DataType="{x:Type agent:ChatAssistantItem}">
+                <StackPanel Margin="0,0,0,12">
+                    <TextBlock Text="{Binding ProviderName}" Style="{StaticResource T.Label}" Margin="0,0,0,3" />
+                    <agent:MarkdownView Markdown="{Binding Text}" />
+                    <Border x:Name="Caret" Width="7" Height="14" Background="{StaticResource C.Ink}" HorizontalAlignment="Left" Margin="0,2,0,0" Visibility="Collapsed" />
+                    <StackPanel Orientation="Horizontal" Margin="-6,4,0,0">
+                        <Button x:Name="CopyButton" Click="Copy_OnClick" Style="{StaticResource B.Ghost}" Height="24" FontSize="11"
+                                HorizontalAlignment="Left" Visibility="Collapsed" ToolTip="Copy the answer">
+                            <StackPanel Orientation="Horizontal">
+                                <Path Style="{StaticResource Ic}" Data="{StaticResource Ic.Copy}" Width="13" Height="13" Margin="0,0,5,0" />
+                                <TextBlock Text="Copy" />
+                            </StackPanel>
+                        </Button>
+                        <Button x:Name="RegenButton" Style="{StaticResource B.Ghost}" Height="24" FontSize="11" Margin="2,0,0,0" Visibility="Collapsed"
+                                ToolTip="Ask the same question again"
+                                Command="{Binding DataContext.RetryCommand, RelativeSource={RelativeSource AncestorType=UserControl}}">
+                            <TextBlock Text="Regenerate" />
+                        </Button>
+                    </StackPanel>
+                </StackPanel>
+                <DataTemplate.Triggers>
+                    <DataTrigger Binding="{Binding IsStreaming}" Value="True">
+                        <Setter TargetName="Caret" Property="Visibility" Value="Visible" />
+                    </DataTrigger>
+                    <DataTrigger Binding="{Binding IsStreaming}" Value="False">
+                        <Setter TargetName="CopyButton" Property="Visibility" Value="Visible" />
+                    </DataTrigger>
+                    <DataTrigger Binding="{Binding CanRegenerate}" Value="True">
+                        <Setter TargetName="RegenButton" Property="Visibility" Value="Visible" />
+                    </DataTrigger>
+                </DataTemplate.Triggers>
+            </DataTemplate>
+
+            <!-- Plan: ilerleme + zaman çizgisi -->
+            <DataTemplate DataType="{x:Type agent:ChatPlanItem}">
+                <StackPanel Margin="0,0,0,10">
+                    <Grid Margin="0,0,0,5">
+                        <TextBlock Text="Plan" Style="{StaticResource T.Label}" />
+                        <TextBlock Text="{Binding Summary}" FontSize="11" Foreground="{StaticResource C.Ink4}" HorizontalAlignment="Right" />
+                    </Grid>
+                    <ProgressBar Style="{StaticResource B.Progress}" Value="{Binding Progress, Mode=OneWay}" Margin="0,0,0,6" />
+                    <ItemsControl ItemsSource="{Binding Steps}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Grid MinHeight="24">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="16" />
+                                        <ColumnDefinition Width="*" />
+                                    </Grid.ColumnDefinitions>
+                                    <Rectangle Width="1" Fill="{StaticResource C.Line}" HorizontalAlignment="Center" />
+                                    <Ellipse x:Name="StepDot" Style="{StaticResource Dot}" VerticalAlignment="Top" Margin="0,8,0,0" />
+                                    <TextBlock x:Name="StepText" Grid.Column="1" Text="{Binding Text}" Margin="8,3,0,3" TextWrapping="Wrap"
+                                               FontSize="12" LineHeight="18" Foreground="{StaticResource C.Ink2}" />
+                                </Grid>
+                                <DataTemplate.Triggers>
+                                    <DataTrigger Binding="{Binding State}" Value="Done">
+                                        <Setter TargetName="StepDot" Property="Fill" Value="{StaticResource C.Ink}" />
+                                        <Setter TargetName="StepDot" Property="Stroke" Value="{StaticResource C.Ink}" />
+                                    </DataTrigger>
+                                    <DataTrigger Binding="{Binding State}" Value="InProgress">
+                                        <Setter TargetName="StepDot" Property="Fill" Value="{StaticResource C.Accent}" />
+                                        <Setter TargetName="StepDot" Property="Stroke" Value="{StaticResource C.AccentRing}" />
+                                        <Setter TargetName="StepDot" Property="StrokeThickness" Value="2" />
+                                        <Setter TargetName="StepDot" Property="Width" Value="9" />
+                                        <Setter TargetName="StepDot" Property="Height" Value="9" />
+                                        <Setter TargetName="StepDot" Property="Margin" Value="0,7,0,0" />
+                                        <Setter TargetName="StepText" Property="Foreground" Value="{StaticResource C.Ink}" />
+                                        <Setter TargetName="StepText" Property="FontWeight" Value="Medium" />
+                                    </DataTrigger>
+                                </DataTemplate.Triggers>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+            </DataTemplate>
+
+            <!-- Araç çağrıları: zaman çizgisi satırları -->
+            <DataTemplate DataType="{x:Type agent:ChatToolGroupItem}">
+                <ItemsControl ItemsSource="{Binding Tools}" Margin="0,0,0,10" />
+            </DataTemplate>
+
+            <DataTemplate DataType="{x:Type agent:ChatToolItem}">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="16" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+                    <Rectangle Grid.RowSpan="3" Width="1" Fill="{StaticResource C.Line}" HorizontalAlignment="Center" />
+                    <Ellipse x:Name="ToolDot" Style="{StaticResource Dot}" VerticalAlignment="Top" Margin="0,9,0,0" />
+
+                    <ToggleButton x:Name="Toggle" Grid.Column="1" Style="{StaticResource B.Bare}" ToolTip="Show details">
+                        <Grid Height="25" Margin="8,0,0,0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <TextBlock x:Name="ToolText" Text="{Binding FriendlyTitle}" FontSize="12" Foreground="{StaticResource C.Ink2}"
+                                       VerticalAlignment="Center" TextTrimming="CharacterEllipsis" MaxWidth="150" />
+                            <Border Grid.Column="1" Margin="8,0,8,0" Padding="5,0" CornerRadius="4" Background="{StaticResource C.Surface}"
+                                    HorizontalAlignment="Left" VerticalAlignment="Center">
+                                <TextBlock Text="{Binding Title}" FontSize="11" LineHeight="16" Foreground="{StaticResource C.Ink3}" TextTrimming="CharacterEllipsis" />
+                            </Border>
+                            <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,6,0">
+                                <Button Click="SaveTool_OnClick" Style="{StaticResource B.Ghost}" Height="20" Padding="6,0" FontSize="10.5"
+                                        ToolTip="Save this working script as a reusable 1-click tool"
+                                        Visibility="{Binding CanSaveAsTool, Converter={StaticResource BoolToVisibility}}">
+                                    <TextBlock Text="Save tool" Foreground="{StaticResource C.AccentInk}" FontWeight="Medium" />
+                                </Button>
+                                <TextBlock Text="Saved" FontSize="10.5" Foreground="{StaticResource C.AccentInk}" VerticalAlignment="Center"
+                                           Visibility="{Binding IsSavedTool, Converter={StaticResource BoolToVisibility}}" />
+                            </StackPanel>
+                            <TextBlock Grid.Column="3" Text="{Binding DurationText}" FontSize="11" Foreground="{StaticResource C.Ink4}" VerticalAlignment="Center" />
+                        </Grid>
+                    </ToggleButton>
+
+                    <!-- Ayrıntı -->
+                    <Border Grid.Row="2" Grid.Column="1" Margin="8,0,0,8" Padding="8,6" CornerRadius="6" BorderThickness="1"
+                            BorderBrush="{StaticResource C.Line}" Background="{StaticResource C.Surface2}"
+                            Visibility="{Binding IsChecked, ElementName=Toggle, Converter={StaticResource BoolToVisibility}}">
+                        <ScrollViewer MaxHeight="180" VerticalScrollBarVisibility="Auto">
+                            <StackPanel>
+                                <TextBlock Text="Input" Style="{StaticResource T.Label}" Visibility="{Binding Input, Converter={StaticResource TextToVisibility}}" />
+                                <TextBlock Text="{Binding Input}" TextWrapping="Wrap" FontFamily="{DynamicResource Font.Mono}" FontSize="11" Foreground="{StaticResource C.Ink2}"
+                                           Margin="0,0,0,6" Visibility="{Binding Input, Converter={StaticResource TextToVisibility}}" />
+                                <TextBlock Text="Result" Style="{StaticResource T.Label}" Visibility="{Binding Output, Converter={StaticResource TextToVisibility}}" />
+                                <TextBlock Text="{Binding Output}" TextWrapping="Wrap" FontFamily="{DynamicResource Font.Mono}" FontSize="11" Foreground="{StaticResource C.Ink2}"
+                                           Visibility="{Binding Output, Converter={StaticResource TextToVisibility}}" />
+                            </StackPanel>
+                        </ScrollViewer>
+                    </Border>
+                </Grid>
+                <DataTemplate.Triggers>
+                    <DataTrigger Binding="{Binding Status}" Value="Done">
+                        <Setter TargetName="ToolDot" Property="Fill" Value="{StaticResource C.Ink}" />
+                        <Setter TargetName="ToolDot" Property="Stroke" Value="{StaticResource C.Ink}" />
+                    </DataTrigger>
+                    <DataTrigger Binding="{Binding Status}" Value="Running">
+                        <Setter TargetName="ToolDot" Property="Fill" Value="{StaticResource C.Accent}" />
+                        <Setter TargetName="ToolDot" Property="Stroke" Value="{StaticResource C.AccentRing}" />
+                        <Setter TargetName="ToolDot" Property="StrokeThickness" Value="2" />
+                        <Setter TargetName="ToolDot" Property="Width" Value="9" />
+                        <Setter TargetName="ToolDot" Property="Height" Value="9" />
+                        <Setter TargetName="ToolDot" Property="Margin" Value="0,8,0,0" />
+                        <Setter TargetName="ToolText" Property="Foreground" Value="{StaticResource C.Ink}" />
+                        <Setter TargetName="ToolText" Property="FontWeight" Value="Medium" />
+                    </DataTrigger>
+                    <DataTrigger Binding="{Binding Status}" Value="Failed">
+                        <Setter TargetName="ToolDot" Property="Fill" Value="{StaticResource C.Danger}" />
+                        <Setter TargetName="ToolDot" Property="Stroke" Value="{StaticResource C.Danger}" />
+                        <Setter TargetName="ToolText" Property="Foreground" Value="{StaticResource C.Danger}" />
+                    </DataTrigger>
+                </DataTemplate.Triggers>
+            </DataTemplate>
+
+            <!-- Panelde onay: Apply / Skip -->
+            <DataTemplate DataType="{x:Type agent:ChatApprovalItem}">
+                <Border Margin="0,2,0,12" CornerRadius="12" BorderThickness="1" BorderBrush="{StaticResource C.Line}" Background="White">
+                    <StackPanel>
+                        <StackPanel Orientation="Horizontal" Margin="12,10,12,0">
+                            <Path Style="{StaticResource Ic}" Data="{StaticResource Ic.Pencil}" Width="14" Height="14" Margin="0,0,8,0" />
+                            <TextBlock Text="Change the model" FontSize="12" FontWeight="SemiBold" Foreground="{StaticResource C.Ink}" VerticalAlignment="Center" />
+                            <Border Margin="8,0,0,0" Padding="5,0" CornerRadius="4" Background="{StaticResource C.Surface}" VerticalAlignment="Center">
+                                <TextBlock Text="{Binding ToolId}" FontSize="11" Foreground="{StaticResource C.Ink3}" />
+                            </Border>
+                        </StackPanel>
+                        <Border Margin="12,8,12,0" Padding="10,8" CornerRadius="8" Background="{StaticResource C.Surface2}">
+                            <ScrollViewer MaxHeight="170" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                                <TextBlock Text="{Binding Detail}" TextWrapping="Wrap" FontSize="12" LineHeight="18" Foreground="{StaticResource C.Ink2}" />
+                            </ScrollViewer>
+                        </Border>
+                        <Border Margin="0,10,0,0" BorderThickness="0,1,0,0" BorderBrush="{StaticResource C.Surface}" Padding="12,8">
+                            <Grid>
+                                <StackPanel Orientation="Horizontal" Visibility="{Binding IsPending, Converter={StaticResource BoolToVisibility}}">
+                                    <Button Content="Apply" Style="{StaticResource B.Primary}" Margin="0,0,6,0"
+                                            Command="{Binding DataContext.ApproveChangeCommand, RelativeSource={RelativeSource AncestorType=UserControl}}" CommandParameter="{Binding}" />
+                                    <Button Content="Skip" Style="{StaticResource B.Btn}"
+                                            Command="{Binding DataContext.SkipChangeCommand, RelativeSource={RelativeSource AncestorType=UserControl}}" CommandParameter="{Binding}" />
+                                </StackPanel>
+                                <TextBlock Text="Nothing changes until you apply" FontSize="11" Foreground="{StaticResource C.Ink4}" HorizontalAlignment="Right" VerticalAlignment="Center"
+                                           Visibility="{Binding IsPending, Converter={StaticResource BoolToVisibility}}" />
+                                <StackPanel x:Name="Result" Orientation="Horizontal" Visibility="Collapsed" Height="28">
+                                    <Path x:Name="ResultIcon" Style="{StaticResource Ic}" Data="{StaticResource Ic.CheckCircle}" Fill="{StaticResource C.Success}" Width="15" Height="15" Margin="0,0,6,0" />
+                                    <TextBlock x:Name="ResultText" Text="{Binding ResultText}" FontSize="12" FontWeight="Medium" Foreground="{StaticResource C.Success}" VerticalAlignment="Center" />
+                                </StackPanel>
+                            </Grid>
+                        </Border>
+                    </StackPanel>
+                </Border>
+                <DataTemplate.Triggers>
+                    <DataTrigger Binding="{Binding IsPending}" Value="False">
+                        <Setter TargetName="Result" Property="Visibility" Value="Visible" />
+                    </DataTrigger>
+                    <DataTrigger Binding="{Binding Decision}" Value="False">
+                        <Setter TargetName="ResultIcon" Property="Data" Value="{StaticResource Ic.X}" />
+                        <Setter TargetName="ResultIcon" Property="Fill" Value="{StaticResource C.Ink3}" />
+                        <Setter TargetName="ResultIcon" Property="Width" Value="11" />
+                        <Setter TargetName="ResultText" Property="Foreground" Value="{StaticResource C.Ink3}" />
+                    </DataTrigger>
+                </DataTemplate.Triggers>
+            </DataTemplate>
+
+            <DataTemplate DataType="{x:Type agent:ChatImageItem}">
+                <Button Click="Image_OnClick" Cursor="Hand" Margin="0,0,0,10" HorizontalAlignment="Left" ToolTip="Click to enlarge" Focusable="False">
+                    <Button.Template>
+                        <ControlTemplate TargetType="Button">
+                            <Border CornerRadius="8" BorderThickness="1" BorderBrush="{StaticResource C.Line}" Padding="3" Background="White">
+                                <ContentPresenter />
+                            </Border>
+                        </ControlTemplate>
+                    </Button.Template>
+                    <Image Source="{Binding Image}" MaxHeight="200" MaxWidth="320" Stretch="Uniform" />
+                </Button>
+            </DataTemplate>
+
+            <DataTemplate DataType="{x:Type agent:ChatNoteItem}">
+                <Border x:Name="Card" Margin="0,0,0,10" Padding="10,8" CornerRadius="8" Background="{StaticResource C.Surface2}"
+                        BorderThickness="1" BorderBrush="{StaticResource C.Line}">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <Path x:Name="NoteIcon" Style="{StaticResource Ic}" Data="{StaticResource Ic.WarningCircle}" Width="14" Height="14"
+                              VerticalAlignment="Top" Margin="0,2,8,0" />
+                        <TextBlock x:Name="NoteText" Grid.Column="1" Text="{Binding Text}" TextWrapping="Wrap" FontSize="12" LineHeight="18"
+                                   Foreground="{StaticResource C.Ink2}" />
+                        <Button x:Name="NoteRetry" Grid.Column="2" Content="Retry" Style="{StaticResource B.Ghost}" Height="22" FontSize="11"
+                                Margin="8,-2,-4,0" VerticalAlignment="Top" Visibility="Collapsed"
+                                Command="{Binding DataContext.RetryCommand, RelativeSource={RelativeSource AncestorType=UserControl}}" />
+                    </Grid>
+                </Border>
+                <DataTemplate.Triggers>
+                    <DataTrigger Binding="{Binding IsError}" Value="True">
+                        <Setter TargetName="Card" Property="Background" Value="{StaticResource C.DangerSoft}" />
+                        <Setter TargetName="Card" Property="BorderBrush" Value="#FECDCA" />
+                        <Setter TargetName="NoteText" Property="Foreground" Value="{StaticResource C.Danger}" />
+                        <Setter TargetName="NoteIcon" Property="Fill" Value="{StaticResource C.Danger}" />
+                        <Setter TargetName="NoteRetry" Property="Visibility" Value="Visible" />
+                    </DataTrigger>
+                </DataTemplate.Triggers>
+            </DataTemplate>
+
+            <!-- Öneri satırı -->
+            <DataTemplate x:Key="SuggestionRow">
+                <Border BorderThickness="0,0,0,1" BorderBrush="{StaticResource C.Line}">
+                    <Button Style="{StaticResource B.Row}" Padding="0" Height="40" Click="Suggestion_OnClick">
+                        <StackPanel Orientation="Horizontal">
+                            <Path Style="{StaticResource Ic}" Margin="0,0,10,0" Data="{Binding Icon}" />
+                            <TextBlock Text="{Binding Text}" FontSize="13" Foreground="{StaticResource C.Ink}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
+                        </StackPanel>
+                    </Button>
+                </Border>
+            </DataTemplate>
+        </ResourceDictionary>
+    </UserControl.Resources>
+
+    <Grid>
+        <Grid.LayoutTransform>
+            <ScaleTransform ScaleX="{Binding UiScale}" ScaleY="{Binding UiScale}" />
+        </Grid.LayoutTransform>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <!-- 0: Başlık -->
+        <Grid Grid.Row="0" Height="46" Margin="14,0,8,0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <Border Width="20" Height="20" CornerRadius="6" Background="{StaticResource C.Ink}" VerticalAlignment="Center"
+                    ToolTip="{Binding AuthText}">
+                <TextBlock Text="T" FontSize="11" FontWeight="SemiBold" Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center" />
+            </Border>
+            <StackPanel Grid.Column="1" Orientation="Horizontal" Margin="10,0,8,0" VerticalAlignment="Center">
+                <TextBlock Text="{Binding ConversationTitle}" FontSize="13" FontWeight="SemiBold" Foreground="{StaticResource C.Ink}"
+                           TextTrimming="CharacterEllipsis" MaxWidth="220" VerticalAlignment="Center" />
+                <Ellipse Width="6" Height="6" Margin="8,1,0,0" VerticalAlignment="Center" Fill="{StaticResource C.Warn}"
+                         ToolTip="{Binding AuthChipText}"
+                         Visibility="{Binding IsSignedIn, Converter={StaticResource InverseBoolToVisibility}}" />
+            </StackPanel>
+            <StackPanel Grid.Column="2" Orientation="Horizontal">
+                <Button Style="{StaticResource B.Icon}" Tag="{StaticResource Ic.Stack}" ToolTip="Tools"
+                        Command="{Binding ToggleToolsCommand}" />
+                <Button Style="{StaticResource B.Icon}" Tag="{StaticResource Ic.Clock}" ToolTip="Recent conversations"
+                        Command="{Binding ToggleHistoryCommand}" />
+                <Button Style="{StaticResource B.Icon}" Tag="{StaticResource Ic.NotePencil}" Command="{Binding NewConversationCommand}" ToolTip="New conversation" />
+                <ToggleButton Style="{StaticResource B.Icon}" Tag="{StaticResource Ic.Sliders}" ToolTip="Settings"
+                              IsChecked="{Binding IsSettingsOpen, Mode=TwoWay}" />
+            </StackPanel>
+        </Grid>
+
+        <!-- 1: Bağlam şeridi (Model · View · Selection) ve uyarılar -->
+        <StackPanel Grid.Row="1">
+            <!-- Bağlam: belge, görünüm, seçim hapları -->
+            <Grid Margin="12,0,12,10">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" MinWidth="70" />
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <Border Height="26" CornerRadius="13" Background="{StaticResource C.Surface}" Padding="10,0" HorizontalAlignment="Left" ToolTip="{Binding DocumentTitle}">
+                    <StackPanel Orientation="Horizontal">
+                        <Path Style="{StaticResource Ic}" Data="{StaticResource Ic.File}" Width="13" Height="13" Margin="0,0,5,0" />
+                        <TextBlock Text="{Binding DocumentTitle}" FontSize="12" Foreground="#3A3A3C" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
+                    </StackPanel>
+                </Border>
+                <Border Grid.Column="1" Height="26" CornerRadius="13" Background="{StaticResource C.Surface}" Padding="10,0" Margin="6,0,0,0" ToolTip="{Binding ActiveViewText}">
+                    <StackPanel Orientation="Horizontal">
+                        <Path Style="{StaticResource Ic}" Data="{StaticResource Ic.Frame}" Width="13" Height="13" Margin="0,0,5,0" />
+                        <TextBlock Text="{Binding ActiveViewName}" FontSize="12" Foreground="#3A3A3C" VerticalAlignment="Center" MaxWidth="110" TextTrimming="CharacterEllipsis" />
+                    </StackPanel>
+                </Border>
+                <Button Grid.Column="2" Margin="6,0,0,0" Command="{Binding ToggleSelectionCommand}" Cursor="Hand" Focusable="False"
+                        ToolTip="Selected elements are sent with your message. Click to switch this on or off.">
+                    <Button.Template>
+                        <ControlTemplate TargetType="Button">
+                            <Border x:Name="Pill" Height="26" CornerRadius="13" Background="{StaticResource C.Surface}" Padding="10,0">
+                                <StackPanel Orientation="Horizontal">
+                                    <Path x:Name="SelIcon" Style="{StaticResource Ic}" Data="{StaticResource Ic.Cursor}" Width="13" Height="13" Margin="0,0,5,0" />
+                                    <TextBlock x:Name="SelValue" Text="{Binding SelectionStripText}" FontSize="12" Foreground="{StaticResource C.Ink3}" VerticalAlignment="Center" />
+                                    <Path x:Name="SelX" Style="{StaticResource Ic}" Data="{StaticResource Ic.X}" Width="9" Height="9" Margin="6,0,0,0" Fill="#5AA0FF" Visibility="Collapsed" />
+                                </StackPanel>
+                            </Border>
+                            <ControlTemplate.Triggers>
+                                <DataTrigger Binding="{Binding HasAnySelection}" Value="True">
+                                    <Setter TargetName="SelValue" Property="Foreground" Value="#3A3A3C" />
+                                </DataTrigger>
+                                <DataTrigger Binding="{Binding HasSelection}" Value="True">
+                                    <Setter TargetName="Pill" Property="Background" Value="{StaticResource C.AccentSoft}" />
+                                    <Setter TargetName="SelIcon" Property="Fill" Value="{StaticResource C.Accent}" />
+                                    <Setter TargetName="SelValue" Property="Foreground" Value="{StaticResource C.AccentInk}" />
+                                    <Setter TargetName="SelX" Property="Visibility" Value="Visible" />
+                                </DataTrigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Button.Template>
+                </Button>
+            </Grid>
+            <Border Height="1" Background="{StaticResource C.Line}" />
+
+            <Border Padding="10,8" Margin="14,10,14,0" CornerRadius="8" Background="{StaticResource C.Surface2}" BorderThickness="1" BorderBrush="{StaticResource C.Line}"
+                    Visibility="{Binding NeedsSignIn, Converter={StaticResource BoolToVisibility}}">
+                <Grid>
+                    <TextBlock Text="Sign in to use your own subscription. No API key is needed." TextWrapping="Wrap" FontSize="12" LineHeight="18"
+                               Margin="0,0,72,0" VerticalAlignment="Center" />
+                    <Button Content="Sign in" Command="{Binding SignInCommand}" Style="{StaticResource B.Primary}" HorizontalAlignment="Right" />
+                </Grid>
+            </Border>
+            <Border Padding="10,8" Margin="14,10,14,0" CornerRadius="8" Background="{StaticResource C.WarnSoft}"
+                    Visibility="{Binding UsesApiKey, Converter={StaticResource BoolToVisibility}}">
+                <TextBlock Text="Signed in with an API key, so usage is billed separately. Sign in with your subscription to use that instead."
+                           TextWrapping="Wrap" FontSize="12" LineHeight="18" Foreground="{StaticResource C.Warn}" />
+            </Border>
+            <Border Padding="10,8" Margin="14,10,14,0" CornerRadius="8" Background="{StaticResource C.WarnSoft}"
+                    Visibility="{Binding BridgeReadOnly, Converter={StaticResource BoolToVisibility}}">
+                <Grid>
+                    <TextBlock Text="Model changes are off in the Modularis bridge, so the agent can only read." TextWrapping="Wrap"
+                               FontSize="12" LineHeight="18" Foreground="{StaticResource C.Warn}" Margin="0,0,92,0" VerticalAlignment="Center" />
+                    <Button Content="Allow edits" Command="{Binding AllowEditsCommand}" Style="{StaticResource B.Btn}" HorizontalAlignment="Right" />
+                </Grid>
+            </Border>
+        </StackPanel>
+
+        <!-- 2: Sohbet ve başlangıç ekranı -->
+        <Grid Grid.Row="2">
+            <ScrollViewer x:Name="ChatScroll" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled"
+                          ScrollChanged="ChatScroll_OnScrollChanged"
+                          Visibility="{Binding IsEmpty, Converter={StaticResource InverseBoolToVisibility}}">
+                <ItemsControl ItemsSource="{Binding Items}" Margin="14,16,14,6" />
+            </ScrollViewer>
+
+            <Button x:Name="ScrollDownButton" Click="ScrollDown_OnClick" Visibility="Collapsed" Cursor="Hand" ToolTip="Jump to latest" Focusable="False"
+                    HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="0,0,0,8" Width="28" Height="28" Panel.ZIndex="5">
+                <Button.Template>
+                    <ControlTemplate TargetType="Button">
+                        <Border CornerRadius="14" Background="White" BorderThickness="1" BorderBrush="{StaticResource C.LineStrong}">
+                            <Path Style="{StaticResource Ic}" Data="{StaticResource Ic.ArrowDown}" Fill="{StaticResource C.Ink}"
+                                  Width="12" Height="12" HorizontalAlignment="Center" />
+                        </Border>
+                    </ControlTemplate>
+                </Button.Template>
+            </Button>
+
+            <!-- Başlangıç -->
+            <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled"
+                          Visibility="{Binding IsEmpty, Converter={StaticResource BoolToVisibility}}">
+                <StackPanel Margin="14,16,14,12">
+                    <TextBlock Text="{Binding StartHeading}" FontSize="17" LineHeight="24" FontWeight="SemiBold" TextWrapping="Wrap" />
+                    <TextBlock Text="I read the model first and ask before changing anything." FontSize="12" LineHeight="18"
+                               Foreground="{StaticResource C.Ink3}" Margin="0,2,0,0" TextWrapping="Wrap" />
+
+                    <StackPanel Margin="0,14,0,0" Visibility="{Binding HasSelection, Converter={StaticResource BoolToVisibility}}">
+                        <TextBlock Text="{Binding SelectionGroupTitle}" Style="{StaticResource T.Sub}" FontSize="12" Margin="0,0,0,2" />
+                        <ItemsControl ItemsSource="{Binding SelectionSuggestions}" ItemTemplate="{StaticResource SuggestionRow}" />
+                    </StackPanel>
+
+                    <StackPanel Margin="0,14,0,0">
+                        <TextBlock Text="Model checks" Style="{StaticResource T.Sub}" FontSize="12" Margin="0,0,0,2" />
+                        <ItemsControl ItemsSource="{Binding ModelSuggestions}" ItemTemplate="{StaticResource SuggestionRow}" />
+                    </StackPanel>
+
+                    <StackPanel Margin="0,14,0,0" Visibility="{Binding HasSavedTools, Converter={StaticResource BoolToVisibility}}">
+                        <TextBlock Text="Saved tools" Style="{StaticResource T.Sub}" FontSize="12" Margin="0,0,0,4" />
+                        <ItemsControl ItemsSource="{Binding SavedTools}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Border Padding="8,6" Margin="0,0,0,4" CornerRadius="8" BorderThickness="1" BorderBrush="{StaticResource C.Line}" Background="{StaticResource C.Surface}">
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="Auto" />
+                                                <ColumnDefinition Width="Auto" />
+                                            </Grid.ColumnDefinitions>
+                                            <StackPanel VerticalAlignment="Center" Margin="0,0,8,0">
+                                                <TextBlock Text="{Binding Name}" FontSize="12" FontWeight="Medium" Foreground="{StaticResource C.Ink}" TextTrimming="CharacterEllipsis" />
+                                                <TextBlock Text="{Binding Description}" FontSize="11" Foreground="{StaticResource C.Ink3}" TextTrimming="CharacterEllipsis"
+                                                           Visibility="{Binding Description, Converter={StaticResource TextToVisibility}}" />
+                                            </StackPanel>
+                                            <Button Grid.Column="1" Click="RunSavedTool_OnClick" Style="{StaticResource B.Btn}" Height="24" Padding="10,0" FontSize="11" Margin="0,0,4,0">
+                                                <TextBlock Text="Run" />
+                                            </Button>
+                                            <Button Grid.Column="2" Click="DeleteSavedTool_OnClick" Style="{StaticResource B.Ghost}" Height="24" Width="24" Padding="0" ToolTip="Delete saved tool">
+                                                <TextBlock Text="×" FontSize="13" Foreground="{StaticResource C.Ink3}" />
+                                            </Button>
+                                        </Grid>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </StackPanel>
+                </StackPanel>
+            </ScrollViewer>
+        </Grid>
+
+        <!-- 3: Durum satırı ve yazma alanı -->
+        <StackPanel Grid.Row="3" Margin="10,0,10,10">
+            <Grid Margin="4,4,4,6" Visibility="{Binding IsRunning, Converter={StaticResource BoolToVisibility}}">
+                <StackPanel Orientation="Horizontal">
+                    <ContentControl Style="{StaticResource B.Spinner}" Margin="0,0,8,0" VerticalAlignment="Center" />
+                    <TextBlock Text="{Binding StatusLine}" FontSize="11" Foreground="{StaticResource C.Ink2}" VerticalAlignment="Center"
+                               TextTrimming="CharacterEllipsis" MaxWidth="260" />
+                </StackPanel>
+                <TextBlock Text="{Binding ElapsedText}" FontSize="11" Foreground="{StaticResource C.Ink4}" HorizontalAlignment="Right" VerticalAlignment="Center" />
+            </Grid>
+            <Grid Margin="4,2,4,6" Visibility="{Binding IsNotRunning, Converter={StaticResource BoolToVisibility}}">
+                <TextBlock Text="{Binding RunFooter}" FontSize="11" Foreground="{StaticResource C.Ink4}" VerticalAlignment="Center"
+                           Visibility="{Binding RunFooter, Converter={StaticResource TextToVisibility}}" />
+                <Button Command="{Binding UndoChangeCommand}" Style="{StaticResource B.Btn}" HorizontalAlignment="Right"
+                        Visibility="{Binding CanUndo, Converter={StaticResource BoolToVisibility}}">
+                    <StackPanel Orientation="Horizontal">
+                        <Path Style="{StaticResource Ic}" Data="{StaticResource Ic.Undo}" Width="12" Height="12" Margin="0,0,5,0" />
+                        <TextBlock Text="{Binding UndoText}" FontSize="11" />
+                    </StackPanel>
+                </Button>
+            </Grid>
+
+            <!-- "/" komutları: yazma alanının üstünde açılan liste -->
+            <Border Margin="0,0,0,8" CornerRadius="12" Background="White" BorderThickness="1" BorderBrush="{StaticResource C.Line}"
+                    Visibility="{Binding IsSlashOpen, Converter={StaticResource BoolToVisibility}}">
+                <ItemsControl ItemsSource="{Binding SlashCommands}" Margin="4">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Button Style="{StaticResource B.Row}" Padding="8,0" MinHeight="36" Click="Slash_OnClick">
+                                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                    <TextBlock Text="{Binding Name}" FontSize="13" FontWeight="SemiBold" Foreground="{StaticResource C.AccentInk}" Width="96" />
+                                    <TextBlock Text="{Binding Description}" FontSize="12" Foreground="{StaticResource C.Ink2}" TextTrimming="CharacterEllipsis" />
+                                </StackPanel>
+                            </Button>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </Border>
+
+            <!-- Odak halkası dış çerçevede: gölge efekti yok, yazı net kalır -->
+            <Border CornerRadius="21" BorderThickness="3" Margin="-3">
+                <Border.Style>
+                    <Style TargetType="Border">
+                        <Setter Property="BorderBrush" Value="Transparent" />
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding IsKeyboardFocused, ElementName=InputBox}" Value="True">
+                                <Setter Property="BorderBrush" Value="#E3EFFF" />
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </Border.Style>
+                <Border CornerRadius="18" BorderThickness="1" Background="White">
+                    <Border.Style>
+                        <Style TargetType="Border">
+                            <Setter Property="BorderBrush" Value="{StaticResource C.Line}" />
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding IsKeyboardFocused, ElementName=InputBox}" Value="True">
+                                    <Setter Property="BorderBrush" Value="{StaticResource C.Accent}" />
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Border.Style>
+                    <StackPanel>
+                        <!-- Seçim çipi -->
+                        <Border Margin="10,10,10,0" HorizontalAlignment="Left" Height="24" Padding="9,0,3,0" CornerRadius="12" Background="{StaticResource C.AccentSoft}"
+                                Visibility="{Binding HasSelection, Converter={StaticResource BoolToVisibility}}" ToolTip="Sent with your next message">
+                            <StackPanel Orientation="Horizontal">
+                                <Path Style="{StaticResource Ic}" Data="{StaticResource Ic.Cursor}" Fill="{StaticResource C.AccentInk}" Width="12" Height="12" Margin="0,0,5,0" />
+                                <TextBlock Text="{Binding SelectionChipText}" FontSize="11" FontWeight="Medium" Foreground="{StaticResource C.AccentInk}"
+                                           VerticalAlignment="Center" MaxWidth="240" TextTrimming="CharacterEllipsis" />
+                                <Button Command="{Binding DismissSelectionCommand}" Cursor="Hand" Focusable="False" Width="18" Height="18" Margin="3,0,0,0"
+                                        ToolTip="Do not send the selection">
+                                    <Button.Template>
+                                        <ControlTemplate TargetType="Button">
+                                            <Border x:Name="Box" CornerRadius="3" Background="Transparent">
+                                                <Path Style="{StaticResource Ic}" Data="{StaticResource Ic.X}" Fill="#5AA0FF" Width="9" Height="9" HorizontalAlignment="Center" />
+                                            </Border>
+                                            <ControlTemplate.Triggers>
+                                                <Trigger Property="IsMouseOver" Value="True">
+                                                    <Setter TargetName="Box" Property="Background" Value="#D6E8FF" />
+                                                </Trigger>
+                                            </ControlTemplate.Triggers>
+                                        </ControlTemplate>
+                                    </Button.Template>
+                                </Button>
+                            </StackPanel>
+                        </Border>
+
+                        <ItemsControl ItemsSource="{Binding Attachments}" Margin="10,8,10,0"
+                                      Visibility="{Binding HasAttachments, Converter={StaticResource BoolToVisibility}}">
+                            <ItemsControl.ItemsPanel>
+                                <ItemsPanelTemplate>
+                                    <WrapPanel />
+                                </ItemsPanelTemplate>
+                            </ItemsControl.ItemsPanel>
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Border Height="24" Padding="9,0,3,0" Margin="0,0,6,4" CornerRadius="12" Background="{StaticResource C.Surface}" ToolTip="{Binding SizeText}">
+                                        <StackPanel Orientation="Horizontal">
+                                            <Path Style="{StaticResource Ic}" Data="{StaticResource Ic.File}" Width="12" Height="12" Margin="0,0,5,0" />
+                                            <TextBlock Text="{Binding Name}" FontSize="11" Foreground="#3A3A3C" VerticalAlignment="Center" MaxWidth="180" TextTrimming="CharacterEllipsis" />
+                                            <Button Style="{StaticResource B.Icon}" Tag="{StaticResource Ic.X}" Width="20" Height="20" Margin="2,0,0,0"
+                                                    ToolTip="Remove" Click="AttachmentRemove_OnClick" />
+                                        </StackPanel>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+
+                        <Grid Margin="14,8,14,10">
+                            <TextBox x:Name="InputBox" Text="{Binding InputText, UpdateSourceTrigger=PropertyChanged}"
+                                     AcceptsReturn="True" TextWrapping="Wrap" MinHeight="40" MaxHeight="150" FontSize="13"
+                                     VerticalScrollBarVisibility="Auto" BorderThickness="0" Background="Transparent" Padding="-2,0,0,0"
+                                     Foreground="{StaticResource C.Ink}" CaretBrush="{StaticResource C.Ink}" PreviewKeyDown="InputBox_OnPreviewKeyDown"
+                                     ToolTip="Enter to send · Shift+Enter for a new line" />
+                            <TextBlock Text="Ask about the model, or describe a change…" IsHitTestVisible="False" FontSize="13"
+                                       Foreground="{StaticResource C.Ink4}" VerticalAlignment="Top">
+                                <TextBlock.Style>
+                                    <Style TargetType="TextBlock">
+                                        <Setter Property="Visibility" Value="Collapsed" />
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding Text, ElementName=InputBox}" Value="">
+                                                <Setter Property="Visibility" Value="Visible" />
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </TextBlock.Style>
+                            </TextBlock>
+                        </Grid>
+
+                        <Border Padding="10,2,8,8">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <ContentPresenter Content="{Binding}" ContentTemplate="{StaticResource ModeSegments}" VerticalAlignment="Center" />
+                                <Button Grid.Column="2" Style="{StaticResource B.Icon}" Tag="{StaticResource Ic.File}" HorizontalAlignment="Right" Margin="0,0,6,0"
+                                        ToolTip="Attach a text file (csv, txt, md, json)" Click="Attach_OnClick" />
+
+                                <ToggleButton x:Name="ProviderButton" Grid.Column="1" Margin="6,0,0,0" Cursor="Hand" Focusable="False"
+                                              IsChecked="{Binding IsProviderMenuOpen, Mode=TwoWay}" ToolTip="Choose the assistant">
+                                    <ToggleButton.Template>
+                                        <ControlTemplate TargetType="ToggleButton">
+                                            <Border x:Name="Box" Height="22" Padding="5,0" CornerRadius="4" Background="Transparent">
+                                                <StackPanel Orientation="Horizontal">
+                                                    <TextBlock Text="{Binding SelectedProvider.Title}" FontSize="11" Foreground="{StaticResource C.Ink2}" VerticalAlignment="Center" />
+                                                    <Path Style="{StaticResource Ic}" Data="{StaticResource Ic.CaretDown}" Width="9" Height="9" Margin="4,0,0,0" />
+                                                </StackPanel>
+                                            </Border>
+                                            <ControlTemplate.Triggers>
+                                                <Trigger Property="IsMouseOver" Value="True">
+                                                    <Setter TargetName="Box" Property="Background" Value="{StaticResource C.Surface}" />
+                                                </Trigger>
+                                                <Trigger Property="IsChecked" Value="True">
+                                                    <Setter TargetName="Box" Property="Background" Value="{StaticResource C.Surface}" />
+                                                </Trigger>
+                                            </ControlTemplate.Triggers>
+                                        </ControlTemplate>
+                                    </ToggleButton.Template>
+                                </ToggleButton>
+                                <Popup IsOpen="{Binding IsProviderMenuOpen, Mode=TwoWay}" PlacementTarget="{Binding ElementName=ProviderButton}"
+                                       Placement="Top" VerticalOffset="-6" StaysOpen="False" AllowsTransparency="True">
+                                    <Border Padding="4" CornerRadius="8" BorderThickness="1" Width="180" Background="White" BorderBrush="{StaticResource C.LineStrong}">
+                                        <ItemsControl ItemsSource="{Binding Providers}">
+                                            <ItemsControl.ItemTemplate>
+                                                <DataTemplate>
+                                                    <Button Style="{StaticResource B.Row}" Padding="8,0" Height="30" Click="ProviderItem_OnClick">
+                                                        <Grid>
+                                                            <TextBlock Text="{Binding Title}" FontSize="12" Foreground="{StaticResource C.Ink}" VerticalAlignment="Center" />
+                                                            <Path Style="{StaticResource Ic}" Data="{StaticResource Ic.Check}" Fill="{StaticResource C.Accent}" Width="12" Height="12"
+                                                                  HorizontalAlignment="Right">
+                                                                <Path.Visibility>
+                                                                    <MultiBinding Converter="{StaticResource EqualsToVisibility}">
+                                                                        <Binding />
+                                                                        <Binding Path="DataContext.SelectedProvider" RelativeSource="{RelativeSource AncestorType=UserControl}" />
+                                                                    </MultiBinding>
+                                                                </Path.Visibility>
+                                                            </Path>
+                                                        </Grid>
+                                                    </Button>
+                                                </DataTemplate>
+                                            </ItemsControl.ItemTemplate>
+                                        </ItemsControl>
+                                    </Border>
+                                </Popup>
+
+                                <Grid Grid.Column="3">
+                                    <Button Command="{Binding SendCommand}" ToolTip="Send (Enter)" Cursor="Hand" Focusable="False"
+                                            Visibility="{Binding IsNotRunning, Converter={StaticResource BoolToVisibility}}">
+                                        <Button.Template>
+                                            <ControlTemplate TargetType="Button">
+                                                <Border x:Name="Disc" Width="28" Height="28" CornerRadius="14" Background="{StaticResource C.Ink}">
+                                                    <Path Style="{StaticResource Ic}" Data="{StaticResource Ic.ArrowUp}" Fill="White" Width="14" Height="14" HorizontalAlignment="Center" />
+                                                </Border>
+                                                <ControlTemplate.Triggers>
+                                                    <Trigger Property="IsMouseOver" Value="True">
+                                                        <Setter TargetName="Disc" Property="Background" Value="{StaticResource C.Ink2}" />
+                                                    </Trigger>
+                                                    <Trigger Property="IsEnabled" Value="False">
+                                                        <Setter TargetName="Disc" Property="Background" Value="{StaticResource C.Line}" />
+                                                    </Trigger>
+                                                </ControlTemplate.Triggers>
+                                            </ControlTemplate>
+                                        </Button.Template>
+                                    </Button>
+                                    <Button Command="{Binding StopCommand}" ToolTip="Stop" Cursor="Hand" Focusable="False"
+                                            Visibility="{Binding IsRunning, Converter={StaticResource BoolToVisibility}}">
+                                        <Button.Template>
+                                            <ControlTemplate TargetType="Button">
+                                                <Border x:Name="Disc" Width="28" Height="28" CornerRadius="14" Background="White" BorderThickness="1" BorderBrush="{StaticResource C.LineStrong}">
+                                                    <Path Style="{StaticResource Ic}" Data="{StaticResource Ic.Stop}" Fill="{StaticResource C.Ink}" Width="12" Height="12" HorizontalAlignment="Center" />
+                                                </Border>
+                                                <ControlTemplate.Triggers>
+                                                    <Trigger Property="IsMouseOver" Value="True">
+                                                        <Setter TargetName="Disc" Property="Background" Value="{StaticResource C.Surface2}" />
+                                                    </Trigger>
+                                                </ControlTemplate.Triggers>
+                                            </ControlTemplate>
+                                        </Button.Template>
+                                    </Button>
+                                </Grid>
+                            </Grid>
+                        </Border>
+                    </StackPanel>
+                </Border>
+            </Border>
+        </StackPanel>
+
+        <!-- Geçmiş: başlığın altında açılan liste -->
+        <Grid Grid.RowSpan="4" Panel.ZIndex="19" Visibility="{Binding IsHistoryOpen, Converter={StaticResource BoolToVisibility}}">
+            <Button Command="{Binding ToggleHistoryCommand}" Cursor="Arrow" Focusable="False">
+                <Button.Template>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="#52101828" />
+                    </ControlTemplate>
+                </Button.Template>
+            </Button>
+            <Border VerticalAlignment="Top" Margin="0,44,0,0" CornerRadius="0,0,12,12" Background="White" BorderThickness="0,1,0,1" BorderBrush="{StaticResource C.Line}">
+                <StackPanel Margin="14,10,14,10">
+                    <Grid Margin="0,0,0,6">
+                        <TextBlock Text="Recent" FontSize="15" FontWeight="SemiBold" Foreground="{StaticResource C.Ink}" VerticalAlignment="Center" />
+                        <Button Click="ExportChat_OnClick" Style="{StaticResource B.Ghost}" Height="24" FontSize="11" HorizontalAlignment="Right"
+                                Margin="0,0,-6,0" ToolTip="Save the open conversation as a Markdown file">
+                            <TextBlock Text="Export this chat" />
+                        </Button>
+                    </Grid>
+                    <TextBlock Text="No saved conversations for this project yet." Margin="0,4,0,4">
+                        <TextBlock.Style>
+                            <Style TargetType="TextBlock" BasedOn="{StaticResource T.Sub}">
+                                <Setter Property="Visibility" Value="Collapsed" />
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding HasRecentChats}" Value="False">
+                                        <Setter Property="Visibility" Value="Visible" />
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </TextBlock.Style>
+                    </TextBlock>
+                    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" MaxHeight="360">
+                        <ItemsControl ItemsSource="{Binding RecentChats}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Border BorderThickness="0,1,0,0" BorderBrush="{StaticResource C.Surface}">
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="Auto" />
+                                            </Grid.ColumnDefinitions>
+                                            <Button Style="{StaticResource B.Row}" Padding="0" MinHeight="48" Click="Chat_OnClick">
+                                                <StackPanel VerticalAlignment="Center">
+                                                    <TextBlock Text="{Binding Title}" FontSize="13" Foreground="{StaticResource C.Ink}" TextTrimming="CharacterEllipsis" />
+                                                    <TextBlock Text="{Binding Subtitle}" FontSize="11" Foreground="{StaticResource C.Ink3}" Margin="0,2,0,0" />
+                                                </StackPanel>
+                                            </Button>
+                                            <Button Grid.Column="1" Style="{StaticResource B.Icon}" Tag="{StaticResource Ic.X}" ToolTip="Delete" Click="ChatDelete_OnClick" />
+                                        </Grid>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </ScrollViewer>
+                </StackPanel>
+            </Border>
+        </Grid>
+
+        <!-- Tools: başlığın altında açılan liste -->
+        <Grid Grid.RowSpan="4" Panel.ZIndex="19" Visibility="{Binding IsToolsOpen, Converter={StaticResource BoolToVisibility}}">
+            <Button Command="{Binding ToggleToolsCommand}" Cursor="Arrow" Focusable="False">
+                <Button.Template>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="#52101828" />
+                    </ControlTemplate>
+                </Button.Template>
+            </Button>
+            <Border VerticalAlignment="Top" Margin="0,44,0,0" CornerRadius="0,0,12,12" Background="White" BorderThickness="0,1,0,1" BorderBrush="{StaticResource C.Line}">
+                <StackPanel Margin="14,10,14,12">
+                    <TextBlock Text="Tools" FontSize="15" FontWeight="SemiBold" Foreground="{StaticResource C.Ink}" Margin="0,0,0,8" />
+                    <Button Style="{StaticResource B.Row}" Padding="8" Command="{Binding OpenModelCheckCommand}">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <Border Width="36" Height="36" CornerRadius="10" Background="{StaticResource Ck.IndigoSoft}">
+                                <Path Style="{StaticResource Ic}" Data="{StaticResource Ic.ListChecks}" Width="18" Height="18" Fill="{StaticResource Ck.Indigo}" HorizontalAlignment="Center" />
+                            </Border>
+                            <StackPanel Grid.Column="1" Margin="10,0,0,0" VerticalAlignment="Center">
+                                <TextBlock Text="Model check" FontSize="13" FontWeight="SemiBold" Foreground="{StaticResource C.Ink}" />
+                                <TextBlock Text="Health score, warnings, views, families and CAD in one dashboard. Read-only." Style="{StaticResource T.Sub}" TextWrapping="Wrap" />
+                            </StackPanel>
+                        </Grid>
+                    </Button>
+                    <TextBlock Text="Ready-made prompts" Style="{StaticResource T.Label}" Margin="0,12,0,2" />
+                    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" MaxHeight="280">
+                        <ItemsControl ItemsSource="{Binding ToolCards}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Border BorderThickness="0,1,0,0" BorderBrush="{StaticResource C.Surface}">
+                                        <Button Style="{StaticResource B.Row}" Padding="2,8" Click="Tool_OnClick">
+                                            <StackPanel>
+                                                <TextBlock Text="{Binding Name}" FontSize="13" Foreground="{StaticResource C.Ink}" />
+                                                <TextBlock Text="{Binding Description}" Style="{StaticResource T.Sub}" TextWrapping="Wrap" />
+                                            </StackPanel>
+                                        </Button>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </ScrollViewer>
+                </StackPanel>
+            </Border>
+        </Grid>
+
+        <!-- Model check panosu -->
+        <Grid Grid.RowSpan="4" Panel.ZIndex="21" Background="{StaticResource C.Surface2}" Visibility="{Binding IsCheckOpen, Converter={StaticResource BoolToVisibility}}">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="44" />
+                <RowDefinition Height="*" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+            <Border Background="White" BorderThickness="0,0,0,1" BorderBrush="{StaticResource C.Line}">
+                <Grid Margin="14,0,8,0">
+                    <StackPanel VerticalAlignment="Center">
+                        <TextBlock Text="Model check" FontSize="13" FontWeight="SemiBold" Foreground="{StaticResource C.Ink}" />
+                        <TextBlock Text="{Binding CheckSubtitle}" Style="{StaticResource T.Sub}" TextTrimming="CharacterEllipsis" MaxWidth="220" HorizontalAlignment="Left" />
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+                        <Button Style="{StaticResource B.Ghost}" Height="26" FontSize="12" Command="{Binding RunModelCheckCommand}" ToolTip="Run the checks again">
+                            <TextBlock Text="Run again" />
+                        </Button>
+                        <Button Style="{StaticResource B.Icon}" Tag="{StaticResource Ic.X}" Command="{Binding CloseCheckCommand}" ToolTip="Close" />
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                <StackPanel Margin="12,10,12,12">
+                    <StackPanel Orientation="Horizontal" Margin="2,2,0,8" Visibility="{Binding IsChecking, Converter={StaticResource BoolToVisibility}}">
+                        <ContentControl Style="{StaticResource B.Spinner}" />
+                        <TextBlock Text="Checking the model…" Style="{StaticResource T.Sub}" Margin="8,0,0,0" VerticalAlignment="Center" />
+                    </StackPanel>
+                    <TextBlock Text="{Binding CheckError}" Foreground="{StaticResource C.Danger}" TextWrapping="Wrap" Margin="2,0,0,12"
+                               Visibility="{Binding CheckError, Converter={StaticResource TextToVisibility}}" />
+
+                    <StackPanel Visibility="{Binding HasCheckResult, Converter={StaticResource BoolToVisibility}}">
+                        <!-- Genel skor -->
+                        <Border Background="White" CornerRadius="8" BorderThickness="1" BorderBrush="{StaticResource C.Line}" Padding="10,8,10,9">
+                            <Grid>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                </Grid.RowDefinitions>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                    <TextBlock Text="{Binding CheckScore}" FontSize="26" FontWeight="SemiBold" Foreground="{StaticResource C.Ink}" />
+                                    <TextBlock Text="/ 100" FontSize="11" Foreground="{StaticResource C.Ink2}" VerticalAlignment="Bottom" Margin="3,0,0,5" />
+                                </StackPanel>
+                                <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center" Margin="12,0,0,0">
+                                    <Path Style="{StaticResource Ck.ScoreIcon}" Width="14" Height="14" />
+                                    <TextBlock FontSize="12" FontWeight="Medium" Foreground="{StaticResource C.Ink}" Margin="6,0,0,0" VerticalAlignment="Center">
+                                        <TextBlock.Style>
+                                            <Style TargetType="TextBlock">
+                                                <Setter Property="Text" Value="Healthy" />
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding CheckScoreStatus}" Value="warn">
+                                                        <Setter Property="Text" Value="Needs attention" />
+                                                    </DataTrigger>
+                                                    <DataTrigger Binding="{Binding CheckScoreStatus}" Value="fail">
+                                                        <Setter Property="Text" Value="Critical" />
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </TextBlock.Style>
+                                    </TextBlock>
+                                </StackPanel>
+                                <TextBlock Grid.Column="2" Text="{Binding ScoreDeltaText}" FontSize="11" Foreground="{StaticResource C.Ink2}"
+                                           HorizontalAlignment="Right" VerticalAlignment="Center" />
+                                <ProgressBar Grid.Row="1" Grid.ColumnSpan="3" Style="{StaticResource Ck.ScoreMeter}" Margin="0,8,0,0" Value="{Binding ScoreFraction, Mode=OneWay}" />
+                            </Grid>
+                        </Border>
+
+                        <!-- Sayılar: tek sıra -->
+                        <ItemsControl ItemsSource="{Binding CheckFigures}" Margin="-3,3,-3,0">
+                            <ItemsControl.ItemsPanel>
+                                <ItemsPanelTemplate>
+                                    <UniformGrid Columns="4" />
+                                </ItemsPanelTemplate>
+                            </ItemsControl.ItemsPanel>
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Border Margin="3" Background="White" CornerRadius="8" BorderThickness="1" BorderBrush="{StaticResource C.Line}" Padding="8,5,8,6">
+                                        <StackPanel>
+                                            <TextBlock Text="{Binding Value}" FontSize="14" FontWeight="SemiBold" Foreground="{StaticResource C.Ink}" />
+                                            <TextBlock Text="{Binding Label}" FontSize="11" Foreground="{StaticResource C.Ink2}" TextTrimming="CharacterEllipsis" />
+                                        </StackPanel>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+
+                        <!-- Süzgeç çipleri -->
+                        <StackPanel Orientation="Horizontal" Margin="0,6,0,0">
+                            <Button Tag="all" Click="Filter_OnClick" Margin="0,0,4,0">
+                                <Button.Style>
+                                    <Style TargetType="Button" BasedOn="{StaticResource Ck.Chip}">
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding IsFilterAll}" Value="True">
+                                                <Setter Property="Background" Value="{StaticResource C.Ink}" />
+                                                <Setter Property="BorderBrush" Value="{StaticResource C.Ink}" />
+                                                <Setter Property="Foreground" Value="White" />
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </Button.Style>
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="All" />
+                                    <TextBlock Text="{Binding TotalChecks}" Opacity="0.65" Margin="5,0,0,0" />
+                                </StackPanel>
+                            </Button>
+                            <Button Tag="fail" Click="Filter_OnClick" Margin="0,0,4,0">
+                                <Button.Style>
+                                    <Style TargetType="Button" BasedOn="{StaticResource Ck.Chip}">
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding IsFilterCritical}" Value="True">
+                                                <Setter Property="Background" Value="{StaticResource C.Ink}" />
+                                                <Setter Property="BorderBrush" Value="{StaticResource C.Ink}" />
+                                                <Setter Property="Foreground" Value="White" />
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </Button.Style>
+                                <StackPanel Orientation="Horizontal">
+                                    <Path Style="{StaticResource Ic}" Data="{StaticResource Ic.WarningCircle}" Width="11" Height="11" Fill="{StaticResource Ck.Fail}" Margin="0,0,5,0" />
+                                    <TextBlock Text="Critical" />
+                                    <TextBlock Text="{Binding CriticalCount}" Opacity="0.65" Margin="5,0,0,0" />
+                                </StackPanel>
+                            </Button>
+                            <Button Tag="warn" Click="Filter_OnClick" Margin="0,0,4,0">
+                                <Button.Style>
+                                    <Style TargetType="Button" BasedOn="{StaticResource Ck.Chip}">
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding IsFilterAttention}" Value="True">
+                                                <Setter Property="Background" Value="{StaticResource C.Ink}" />
+                                                <Setter Property="BorderBrush" Value="{StaticResource C.Ink}" />
+                                                <Setter Property="Foreground" Value="White" />
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </Button.Style>
+                                <StackPanel Orientation="Horizontal">
+                                    <Path Style="{StaticResource Ic}" Data="{StaticResource Ic.Warning}" Width="11" Height="11" Fill="{StaticResource Ck.Warn}" Margin="0,0,5,0" />
+                                    <TextBlock Text="Attention" />
+                                    <TextBlock Text="{Binding AttentionCount}" Opacity="0.65" Margin="5,0,0,0" />
+                                </StackPanel>
+                            </Button>
+                            <Button Tag="ok" Click="Filter_OnClick">
+                                <Button.Style>
+                                    <Style TargetType="Button" BasedOn="{StaticResource Ck.Chip}">
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding IsFilterPassed}" Value="True">
+                                                <Setter Property="Background" Value="{StaticResource C.Ink}" />
+                                                <Setter Property="BorderBrush" Value="{StaticResource C.Ink}" />
+                                                <Setter Property="Foreground" Value="White" />
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </Button.Style>
+                                <StackPanel Orientation="Horizontal">
+                                    <Path Style="{StaticResource Ic}" Data="{StaticResource Ic.CheckCircle}" Width="11" Height="11" Fill="{StaticResource Ck.Ok}" Margin="0,0,5,0" />
+                                    <TextBlock Text="Passed" />
+                                    <TextBlock Text="{Binding PassedCount}" Opacity="0.65" Margin="5,0,0,0" />
+                                </StackPanel>
+                            </Button>
+                        </StackPanel>
+
+                        <!-- Kontrol karoları: 3 sütun, önem sırasıyla -->
+                        <ItemsControl ItemsSource="{Binding VisibleCategories}" Margin="-3,5,-3,0">
+                            <ItemsControl.ItemsPanel>
+                                <ItemsPanelTemplate>
+                                    <UniformGrid Columns="3" />
+                                </ItemsPanelTemplate>
+                            </ItemsControl.ItemsPanel>
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Button Style="{StaticResource Ck.Tile}" Margin="3" Click="Category_OnClick" ToolTip="{Binding Hint}">
+                                        <Grid>
+                                            <Grid.RowDefinitions>
+                                                <RowDefinition Height="Auto" />
+                                                <RowDefinition Height="Auto" />
+                                                <RowDefinition Height="Auto" />
+                                            </Grid.RowDefinitions>
+                                            <Grid>
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="Auto" />
+                                                    <ColumnDefinition Width="Auto" />
+                                                    <ColumnDefinition Width="*" />
+                                                    <ColumnDefinition Width="Auto" />
+                                                </Grid.ColumnDefinitions>
+                                                <TextBlock Text="{Binding CountText}" FontSize="16" FontWeight="SemiBold" Foreground="{StaticResource C.Ink}" VerticalAlignment="Center" />
+                                                <TextBlock Grid.Column="1" Text="{Binding DeltaText}" FontSize="10" Foreground="{StaticResource C.Ink2}" Margin="5,0,0,0" VerticalAlignment="Center" />
+                                                <Path Grid.Column="3" Style="{StaticResource Ck.StatusIcon}" VerticalAlignment="Center" />
+                                            </Grid>
+                                            <TextBlock Grid.Row="1" Text="{Binding Name}" FontSize="11" Foreground="{StaticResource C.Ink2}" TextTrimming="CharacterEllipsis" Margin="0,1,0,6" />
+                                            <ProgressBar Grid.Row="2" Style="{StaticResource B.Meter}" Height="3" Value="{Binding Fraction, Mode=OneWay}" />
+                                        </Grid>
+                                    </Button>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+
+                        <!-- Seçili kontrolün özeti: tek satır -->
+                        <Border Margin="0,6,0,0" Background="{StaticResource Ck.Sel}" BorderBrush="{StaticResource Ck.SelLine}" BorderThickness="1" CornerRadius="8" Padding="10,8,8,8"
+                                Visibility="{Binding SelectedCategory.Name, Converter={StaticResource TextToVisibility}}">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <Path DataContext="{Binding SelectedCategory}" Style="{StaticResource Ck.StatusIcon}" Width="14" Height="14" VerticalAlignment="Center" />
+                                <StackPanel Grid.Column="1" Margin="9,0,8,0" VerticalAlignment="Center">
+                                    <TextBlock Text="{Binding SelectedCategory.Name}" FontSize="12" FontWeight="SemiBold" Foreground="{StaticResource C.Ink}" TextTrimming="CharacterEllipsis" />
+                                    <TextBlock Text="{Binding SelectedCategory.Summary}" FontSize="11" Foreground="{StaticResource C.Ink2}" TextTrimming="CharacterEllipsis" />
+                                </StackPanel>
+                                <Button Grid.Column="2" Style="{StaticResource B.Ghost}" Height="26" FontSize="11" Click="SelectAllIssues_OnClick"
+                                        IsEnabled="{Binding SelectedCategory.HasElements}" ToolTip="Select these elements in Revit">
+                                    <TextBlock Text="{Binding SelectedCategory.SelectText}" />
+                                </Button>
+                                <Button Grid.Column="3" Style="{StaticResource B.Primary}" Height="26" FontSize="11" Margin="6,0,0,0" Click="FixWithAgent_OnClick" ToolTip="Prepare a fix request for the agent">
+                                    <TextBlock Text="Ask agent" />
+                                </Button>
+                            </Grid>
+                        </Border>
+
+                        <!-- Önerilen düzeltmeler -->
+                        <StackPanel Visibility="{Binding HasFixes, Converter={StaticResource BoolToVisibility}}">
+                            <StackPanel Orientation="Horizontal" Margin="2,12,0,4">
+                                <TextBlock Text="Suggested fixes" FontSize="12" FontWeight="SemiBold" Foreground="{StaticResource C.Ink}" />
+                                <TextBlock Text="biggest gain first" FontSize="11" Foreground="{StaticResource C.Ink2}" Margin="6,1,0,0" />
+                            </StackPanel>
+                            <Border Background="White" CornerRadius="8" BorderThickness="1" BorderBrush="{StaticResource C.Line}">
+                                <StackPanel>
+                                    <ItemsControl ItemsSource="{Binding FixSuggestions}">
+                                        <ItemsControl.ItemTemplate>
+                                            <DataTemplate>
+                                                <Border BorderThickness="0,0,0,1" BorderBrush="{StaticResource C.Surface}" Padding="10,6,6,6">
+                                                    <Grid>
+                                                        <Grid.ColumnDefinitions>
+                                                            <ColumnDefinition Width="Auto" />
+                                                            <ColumnDefinition Width="*" />
+                                                            <ColumnDefinition Width="Auto" />
+                                                            <ColumnDefinition Width="Auto" />
+                                                        </Grid.ColumnDefinitions>
+                                                        <Path Style="{StaticResource Ck.StatusIcon}" VerticalAlignment="Center" />
+                                                        <StackPanel Grid.Column="1" Margin="8,0,8,0" VerticalAlignment="Center">
+                                                            <TextBlock Text="{Binding Title}" FontSize="12" FontWeight="Medium" Foreground="{StaticResource C.Ink}" TextTrimming="CharacterEllipsis" />
+                                                            <TextBlock Text="{Binding Detail}" FontSize="11" Foreground="{StaticResource C.Ink2}" TextTrimming="CharacterEllipsis" />
+                                                        </StackPanel>
+                                                        <TextBlock Grid.Column="2" Text="{Binding GainText}" FontSize="11" FontWeight="SemiBold" Foreground="{StaticResource Ck.Gain}" VerticalAlignment="Center" />
+                                                        <Button Grid.Column="3" Style="{StaticResource B.Ghost}" Height="24" FontSize="11" Margin="8,0,0,0" Click="Fix_OnClick" ToolTip="Prepare a fix request for the agent">
+                                                            <TextBlock Text="Fix" />
+                                                        </Button>
+                                                    </Grid>
+                                                </Border>
+                                            </DataTemplate>
+                                        </ItemsControl.ItemTemplate>
+                                    </ItemsControl>
+                                    <Grid Margin="10,6,6,6">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="Auto" />
+                                            <ColumnDefinition Width="Auto" />
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock Text="{Binding FixAllText}" FontSize="12" FontWeight="SemiBold" Foreground="{StaticResource C.Ink}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
+                                        <TextBlock Grid.Column="1" Text="{Binding FixAllGain}" FontSize="11" FontWeight="SemiBold" Foreground="{StaticResource Ck.Gain}" VerticalAlignment="Center" Margin="8,0,0,0" />
+                                        <Button Grid.Column="2" Style="{StaticResource B.Primary}" Height="24" FontSize="11" Margin="8,0,0,0" Click="FixSuggestions_OnClick" ToolTip="Prepare one request for all suggested fixes">
+                                            <TextBlock Text="Fix all" />
+                                        </Button>
+                                    </Grid>
+                                </StackPanel>
+                            </Border>
+                        </StackPanel>
+                    </StackPanel>
+                </StackPanel>
+            </ScrollViewer>
+
+            <Border Grid.Row="2" Background="White" BorderThickness="0,1,0,0" BorderBrush="{StaticResource C.Line}"
+                    Visibility="{Binding HasCheckResult, Converter={StaticResource BoolToVisibility}}">
+                <Grid Margin="12,9">
+                    <Button Style="{StaticResource B.Ghost}" Height="28" FontSize="12" HorizontalAlignment="Left" Click="CopyReport_OnClick" ToolTip="Copy the results as plain text">
+                        <TextBlock Text="Copy report" />
+                    </Button>
+                    <Button Style="{StaticResource B.Primary}" Height="28" FontSize="12" HorizontalAlignment="Right" Click="FixEverything_OnClick" ToolTip="Prepare one request for every issue found">
+                        <TextBlock Text="Ask agent to fix all" />
+                    </Button>
+                </Grid>
+            </Border>
+        </Grid>
+
+        <!-- Ayarlar: alttan açılan sayfa -->
+        <Grid Grid.RowSpan="4" Panel.ZIndex="20" Visibility="{Binding IsSettingsOpen, Converter={StaticResource BoolToVisibility}}">
+            <Button Command="{Binding ToggleSettingsCommand}" Cursor="Arrow" Focusable="False">
+                <Button.Template>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="#52101828" />
+                    </ControlTemplate>
+                </Button.Template>
+            </Button>
+            <Border VerticalAlignment="Bottom" CornerRadius="12,12,0,0" Background="White" BorderThickness="0,1,0,0" BorderBrush="{StaticResource C.Line}">
+                <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" MaxHeight="600">
+                    <StackPanel Margin="14,6,14,14">
+                        <Border Width="32" Height="4" CornerRadius="2" Background="{StaticResource C.LineStrong}" Margin="0,2,0,8" />
+                        <Grid>
+                            <TextBlock Text="Settings" FontSize="15" FontWeight="SemiBold" VerticalAlignment="Center" />
+                            <Button Style="{StaticResource B.Icon}" Tag="{StaticResource Ic.X}" HorizontalAlignment="Right" Margin="0,0,-6,0"
+                                    Command="{Binding ToggleSettingsCommand}" ToolTip="Close" />
+                        </Grid>
+
+                        <TextBlock Text="Account" Style="{StaticResource T.Label}" Margin="0,12,0,2" />
+                        <ItemsControl ItemsSource="{Binding Providers}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Border BorderThickness="0,1,0,0" BorderBrush="{StaticResource C.Surface}" Padding="0,10">
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="Auto" />
+                                            </Grid.ColumnDefinitions>
+                                            <StackPanel>
+                                                <TextBlock Text="{Binding Title}" FontSize="13" />
+                                                <TextBlock Style="{StaticResource T.Sub}"
+                                                           Text="{Binding DataContext.AuthText, RelativeSource={RelativeSource AncestorType=UserControl}}">
+                                                    <TextBlock.Visibility>
+                                                        <MultiBinding Converter="{StaticResource EqualsToVisibility}">
+                                                            <Binding />
+                                                            <Binding Path="DataContext.SelectedProvider" RelativeSource="{RelativeSource AncestorType=UserControl}" />
+                                                        </MultiBinding>
+                                                    </TextBlock.Visibility>
+                                                </TextBlock>
+                                                <TextBlock Style="{StaticResource T.Sub}" Text="Not in use">
+                                                    <TextBlock.Visibility>
+                                                        <MultiBinding Converter="{StaticResource EqualsToVisibility}" ConverterParameter="not">
+                                                            <Binding />
+                                                            <Binding Path="DataContext.SelectedProvider" RelativeSource="{RelativeSource AncestorType=UserControl}" />
+                                                        </MultiBinding>
+                                                    </TextBlock.Visibility>
+                                                </TextBlock>
+                                            </StackPanel>
+                                            <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                                                <StackPanel.Visibility>
+                                                    <MultiBinding Converter="{StaticResource EqualsToVisibility}">
+                                                        <Binding />
+                                                        <Binding Path="DataContext.SelectedProvider" RelativeSource="{RelativeSource AncestorType=UserControl}" />
+                                                    </MultiBinding>
+                                                </StackPanel.Visibility>
+                                                <Button Content="Sign in" Style="{StaticResource B.Btn}"
+                                                        Command="{Binding DataContext.SignInCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                                        Visibility="{Binding DataContext.NeedsSignIn, RelativeSource={RelativeSource AncestorType=UserControl}, Converter={StaticResource BoolToVisibility}}" />
+                                                <Button Content="Check again" Style="{StaticResource B.Ghost}"
+                                                        Command="{Binding DataContext.RefreshAuthCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                                        Visibility="{Binding DataContext.NeedsSignIn, RelativeSource={RelativeSource AncestorType=UserControl}, Converter={StaticResource InverseBoolToVisibility}}" />
+                                            </StackPanel>
+                                            <Button Grid.Column="1" Content="Use" Style="{StaticResource B.Btn}" Click="ProviderItem_OnClick" VerticalAlignment="Center">
+                                                <Button.Visibility>
+                                                    <MultiBinding Converter="{StaticResource EqualsToVisibility}" ConverterParameter="not">
+                                                        <Binding />
+                                                        <Binding Path="DataContext.SelectedProvider" RelativeSource="{RelativeSource AncestorType=UserControl}" />
+                                                    </MultiBinding>
+                                                </Button.Visibility>
+                                            </Button>
+                                        </Grid>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+
+                        <TextBlock Text="Agent" Style="{StaticResource T.Label}" Margin="0,12,0,2" />
+                        <Grid Margin="0,10">
+                            <StackPanel Margin="0,0,150,0">
+                                <TextBlock Text="Default mode" FontSize="13" />
+                                <TextBlock Text="{Binding SelectedMode.Description}" Style="{StaticResource T.Sub}" />
+                            </StackPanel>
+                            <ContentPresenter Content="{Binding}" ContentTemplate="{StaticResource ModeSegments}" HorizontalAlignment="Right" VerticalAlignment="Center" />
+                        </Grid>
+                        <Border BorderThickness="0,1,0,0" BorderBrush="{StaticResource C.Surface}" Padding="0,10">
+                            <Grid>
+                                <StackPanel Margin="0,0,50,0">
+                                    <TextBlock Text="Plan first" FontSize="13" />
+                                    <TextBlock Text="Show the steps and wait for a go-ahead" Style="{StaticResource T.Sub}" />
+                                </StackPanel>
+                                <ToggleButton Style="{StaticResource B.Switch}" HorizontalAlignment="Right" VerticalAlignment="Center"
+                                              IsChecked="{Binding ClarifyFirst, Mode=TwoWay}" />
+                            </Grid>
+                        </Border>
+                        <Border BorderThickness="0,1,0,0" BorderBrush="{StaticResource C.Surface}" Padding="0,10">
+                            <Grid>
+                                <StackPanel Margin="0,0,50,0">
+                                    <TextBlock Text="Send my selection" FontSize="13" />
+                                    <TextBlock Text="Attach selected elements to each message" Style="{StaticResource T.Sub}" />
+                                </StackPanel>
+                                <ToggleButton Style="{StaticResource B.Switch}" HorizontalAlignment="Right" VerticalAlignment="Center"
+                                              IsChecked="{Binding SendSelection, Mode=TwoWay}" />
+                            </Grid>
+                        </Border>
+                        <Border BorderThickness="0,1,0,0" BorderBrush="{StaticResource C.Surface}" Padding="0,10">
+                            <Grid>
+                                <StackPanel Margin="0,0,140,0">
+                                    <TextBlock Text="Model" FontSize="13" />
+                                    <TextBlock Text="Empty = default. Claude accepts sonnet, opus, haiku." Style="{StaticResource T.Sub}" TextWrapping="Wrap" />
+                                </StackPanel>
+                                <TextBox Style="{StaticResource T.Input}" Text="{Binding ModelOverride, UpdateSourceTrigger=LostFocus}" Width="124"
+                                         HorizontalAlignment="Right" VerticalAlignment="Center" ToolTip="Model name for the selected assistant" />
+                            </Grid>
+                        </Border>
+                        <Border BorderThickness="0,1,0,0" BorderBrush="{StaticResource C.Surface}" Padding="0,10"
+                                Visibility="{Binding BridgeReadOnly, Converter={StaticResource BoolToVisibility}}">
+                            <Grid>
+                                <StackPanel Margin="0,0,100,0">
+                                    <TextBlock Text="Model changes" FontSize="13" />
+                                    <TextBlock Text="Off in the Modularis bridge" Style="{StaticResource T.Sub}" />
+                                </StackPanel>
+                                <Button Content="Allow edits" Command="{Binding AllowEditsCommand}" Style="{StaticResource B.Btn}" HorizontalAlignment="Right" />
+                            </Grid>
+                        </Border>
+
+                        <TextBlock Text="My commands" Style="{StaticResource T.Label}" Margin="0,12,0,2" />
+                        <ItemsControl ItemsSource="{Binding MyCommands}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Border BorderThickness="0,1,0,0" BorderBrush="{StaticResource C.Surface}" Padding="0,6">
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="Auto" />
+                                            </Grid.ColumnDefinitions>
+                                            <StackPanel>
+                                                <TextBlock Text="{Binding Name}" FontSize="13" FontWeight="SemiBold" Foreground="{StaticResource C.AccentInk}" />
+                                                <TextBlock Text="{Binding Description}" Style="{StaticResource T.Sub}" TextTrimming="CharacterEllipsis" />
+                                            </StackPanel>
+                                            <Button Grid.Column="1" Style="{StaticResource B.Icon}" Tag="{StaticResource Ic.X}" ToolTip="Delete" Click="MyCommandDelete_OnClick" />
+                                        </Grid>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                        <TextBlock Text="Type / in the message box to use them." Style="{StaticResource T.Sub}" Margin="0,4,0,6" />
+                        <Grid Margin="0,0,0,6">
+                            <TextBox x:Name="NewCommandNameBox" Style="{StaticResource T.Input}" Text="{Binding NewCommandName, UpdateSourceTrigger=PropertyChanged}"
+                                     ToolTip="Command name, for example /clash-summary" />
+                            <TextBlock Text="Name, for example /clash-summary" IsHitTestVisible="False" FontSize="12" Foreground="{StaticResource C.Ink4}" Margin="9,6,0,0" VerticalAlignment="Top">
+                                <TextBlock.Style>
+                                    <Style TargetType="TextBlock">
+                                        <Setter Property="Visibility" Value="Collapsed" />
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding Text, ElementName=NewCommandNameBox}" Value="">
+                                                <Setter Property="Visibility" Value="Visible" />
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </TextBlock.Style>
+                            </TextBlock>
+                        </Grid>
+                        <Grid>
+                            <TextBox x:Name="NewCommandPromptBox" Style="{StaticResource T.Input}" Text="{Binding NewCommandPrompt, UpdateSourceTrigger=PropertyChanged}"
+                                     MinHeight="64" MaxHeight="120" AcceptsReturn="True" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto"
+                                     ToolTip="What the command asks the assistant" />
+                            <TextBlock Text="What should it ask the assistant?" IsHitTestVisible="False" FontSize="12" Foreground="{StaticResource C.Ink4}" Margin="9,6,0,0" VerticalAlignment="Top">
+                                <TextBlock.Style>
+                                    <Style TargetType="TextBlock">
+                                        <Setter Property="Visibility" Value="Collapsed" />
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding Text, ElementName=NewCommandPromptBox}" Value="">
+                                                <Setter Property="Visibility" Value="Visible" />
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </TextBlock.Style>
+                            </TextBlock>
+                        </Grid>
+                        <Button Content="Add command" Command="{Binding AddCommandCommand}" Style="{StaticResource B.Btn}" HorizontalAlignment="Right" Margin="0,8,0,0" />
+
+                        <TextBlock Text="Panel" Style="{StaticResource T.Label}" Margin="0,12,0,2" />
+                        <Grid Margin="0,10,0,0">
+                            <TextBlock Text="Text size" FontSize="13" VerticalAlignment="Center" />
+                            <Border Background="#EEEEF0" CornerRadius="8" Padding="2" HorizontalAlignment="Right">
+                                <StackPanel Orientation="Horizontal">
+                                    <ToggleButton Style="{StaticResource B.Seg}" Content="S" Margin="0,0,2,0" IsChecked="{Binding IsScaleSmall, Mode=OneWay}"
+                                                  Command="{Binding SetScaleCommand}" CommandParameter="0.9" Click="Seg_OnClick" />
+                                    <ToggleButton Style="{StaticResource B.Seg}" Content="M" Margin="0,0,2,0" IsChecked="{Binding IsScaleMedium, Mode=OneWay}"
+                                                  Command="{Binding SetScaleCommand}" CommandParameter="1.0" Click="Seg_OnClick" />
+                                    <ToggleButton Style="{StaticResource B.Seg}" Content="L" IsChecked="{Binding IsScaleLarge, Mode=OneWay}"
+                                                  Command="{Binding SetScaleCommand}" CommandParameter="1.1" Click="Seg_OnClick" />
+                                </StackPanel>
+                            </Border>
+                        </Grid>
+                    </StackPanel>
+                </ScrollViewer>
+            </Border>
+        </Grid>
+    </Grid>
+</UserControl>

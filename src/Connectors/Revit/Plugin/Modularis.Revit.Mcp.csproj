@@ -1,0 +1,67 @@
+<Project Sdk="Nice3point.Revit.Sdk/6.2.2">
+  <!--
+    Modularis Revit MCP: bağımsız Revit eklentisi (RevitAddIn2'deki Modularis.MCP.Revit'ten kopyalandı;
+    bundan sonra geliştirme burada). Derleme: scripts\Build-RevitMcp.ps1 (2025, 2026, 2027) ya da dotnet build -c Release.R26.
+    DeployAddin=true: derleme, .addin ve DLL'leri %APPDATA%\Autodesk\Revit\Addins\<sürüm> altına kopyalar.
+  -->
+  <PropertyGroup>
+    <UseWPF>true</UseWPF>
+    <DeployAddin>true</DeployAddin>
+    <LaunchRevit>false</LaunchRevit>
+    <IsRepackable>false</IsRepackable>
+    <EnableDynamicLoading>true</EnableDynamicLoading>
+    <Configurations>Debug.R25;Debug.R26;Debug.R27;Release.R25;Release.R26;Release.R27</Configurations>
+    <DefaultRevitVersion>2026</DefaultRevitVersion>
+    <RevitVersion Condition="'$(RevitVersion)' == '' Or '$(RevitVersion)' == '-1'">$(DefaultRevitVersion)</RevitVersion>
+    <TargetFramework Condition="('$(Configuration)' == 'Debug' Or '$(Configuration)' == 'Release') And ('$(TargetFramework)' == '' Or '$(TargetFramework)' == 'net40')">net8.0-windows7.0</TargetFramework>
+    <AssemblyName>Modularis.Revit.Mcp</AssemblyName>
+    <RootNamespace>Modularis.Revit.Mcp</RootNamespace>
+    <Version>1.0.0</Version>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(RevitVersion)' == '2025'">
+    <DefineConstants>$(DefineConstants);REVIT2025;REVIT2025_OR_GREATER</DefineConstants>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(RevitVersion)' == '2026'">
+    <DefineConstants>$(DefineConstants);REVIT2026;REVIT2025_OR_GREATER;REVIT2026_OR_GREATER</DefineConstants>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(RevitVersion)' == '2027'">
+    <DefineConstants>$(DefineConstants);REVIT2027;REVIT2025_OR_GREATER;REVIT2026_OR_GREATER;REVIT2027_OR_GREATER</DefineConstants>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Nice3point.Revit.Api.RevitAPI" Version="$(RevitVersion).*" />
+    <PackageReference Include="Nice3point.Revit.Api.RevitAPIUI" Version="$(RevitVersion).*" />
+    <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
+    <PackageReference Include="IronPython" Version="3.4.2" />
+    <PackageReference Include="JetBrains.Annotations" Version="2025.2.4" PrivateAssets="all" />
+    <PackageReference Include="Polyfill" Version="10.5.1" PrivateAssets="all" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Resource Include="Resources\Icons\*.png" />
+    <Resource Include="Resources\Fonts\Inter\Inter.ttf" />
+    <None Remove="modularis.core.module.json" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Contracts\Modularis.Revit.Mcp.Contracts.csproj" />
+    <ProjectReference Include="..\Core\Modularis.Revit.Mcp.Core.csproj" />
+    <ProjectReference Include="..\Agent\Core\Modularis.Revit.Agent.Core.csproj" />
+    <ProjectReference Include="..\..\..\Platform\Validation\Modularis.MCP.Validation.csproj" />
+  </ItemGroup>
+
+  <!-- Revit gateway'ini (MCP stdio sunucusu) eklentinin MCP\ alt klasörüne koyar. -->
+  <Target Name="BuildAndCopyRevitGateway" BeforeTargets="CoreCompile">
+    <!-- Önce paketleri geri yükle (ayrı global özellik, ayrı değerlendirme), sonra derle. -->
+    <MSBuild Projects="..\..\..\Platform\RevitGateway\Modularis.MCP.Revit.Gateway.csproj" Targets="Restore" Properties="Configuration=Release;RevitGatewayRestore=true" />
+    <MSBuild Projects="..\..\..\Platform\RevitGateway\Modularis.MCP.Revit.Gateway.csproj" Targets="Build" Properties="Configuration=Release" />
+    <ItemGroup>
+      <RevitGatewayFiles Include="..\..\..\Platform\RevitGateway\bin\Release\net8.0\**\*" />
+    </ItemGroup>
+    <Copy SourceFiles="@(RevitGatewayFiles)" DestinationFiles="@(RevitGatewayFiles->'$(TargetDir)MCP\%(RecursiveDir)%(Filename)%(Extension)')" SkipUnchangedFiles="true" />
+  </Target>
+  <ItemGroup>
+    <Compile Include="..\..\Shared\DesktopControlChannel.cs" Link="Shared\DesktopControlChannel.cs" />
+  </ItemGroup>
+</Project>

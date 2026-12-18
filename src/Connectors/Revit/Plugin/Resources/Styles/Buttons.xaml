@@ -1,0 +1,171 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=mscorlib">
+    <sys:Double x:Key="Button.Height.Compact">24</sys:Double>
+    <sys:Double x:Key="Button.Height.Default">32</sys:Double>
+    <sys:Double x:Key="Button.Height.Large">36</sys:Double>
+    <sys:Double x:Key="Button.FontSize.Compact">11</sys:Double>
+    <sys:Double x:Key="Button.FontSize.Default">11</sys:Double>
+    <sys:Double x:Key="Button.FontSize.Large">11</sys:Double>
+    <CornerRadius x:Key="Button.CornerRadius.Compact">4</CornerRadius>
+    <CornerRadius x:Key="Button.CornerRadius.Default">5</CornerRadius>
+    <CornerRadius x:Key="Button.CornerRadius.Large">6</CornerRadius>
+    <CornerRadius x:Key="Button.Split.MainCornerRadius">5,0,0,5</CornerRadius>
+    <CornerRadius x:Key="Button.Split.DropdownCornerRadius">0,5,5,0</CornerRadius>
+    <Thickness x:Key="Button.BorderThickness.None">0</Thickness>
+    <Thickness x:Key="Button.BorderThickness.Standard">1</Thickness>
+
+    <Style x:Key="FocusRing.Button" TargetType="{x:Type Control}">
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate>
+                    <Border Margin="-2"
+                            BorderBrush="{DynamicResource Brush.Border.Focus}"
+                            BorderThickness="1"
+                            CornerRadius="7" />
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style x:Key="Style.Button.Base" TargetType="{x:Type Button}">
+        <Setter Property="Height" Value="{StaticResource Button.Height.Default}" />
+        <Setter Property="MinWidth" Value="80" />
+        <Setter Property="Padding" Value="14,0" />
+        <Setter Property="FontFamily" Value="{DynamicResource Font.Primary}" />
+        <Setter Property="FontSize" Value="{StaticResource Button.FontSize.Default}" />
+        <Setter Property="FontWeight" Value="Medium" />
+        <Setter Property="HorizontalContentAlignment" Value="Center" />
+        <Setter Property="VerticalContentAlignment" Value="Center" />
+        <Setter Property="FocusVisualStyle" Value="{StaticResource FocusRing.Button}" />
+        <Setter Property="SnapsToDevicePixels" Value="True" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type Button}">
+                    <Border x:Name="ButtonBorder"
+                            Background="{TemplateBinding Background}"
+                            BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="{TemplateBinding BorderThickness}"
+                            CornerRadius="{TemplateBinding Tag}"
+                            SnapsToDevicePixels="True">
+                        <ContentPresenter Margin="{TemplateBinding Padding}"
+                                          HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                          VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                                          RecognizesAccessKey="True" />
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsKeyboardFocused" Value="True">
+                            <Setter TargetName="ButtonBorder" Property="BorderBrush" Value="{DynamicResource Brush.Border.Focus}" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+        <Setter Property="Tag" Value="{StaticResource Button.CornerRadius.Default}" />
+    </Style>
+
+    <Style x:Key="Style.Button.Primary" TargetType="{x:Type Button}" BasedOn="{StaticResource Style.Button.Base}">
+        <Setter Property="Background" Value="{DynamicResource Brush.Action.Primary}" />
+        <Setter Property="Foreground" Value="{DynamicResource Brush.Text.Inverse}" />
+        <Setter Property="BorderBrush" Value="Transparent" />
+        <Setter Property="BorderThickness" Value="{StaticResource Button.BorderThickness.None}" />
+        <Style.Triggers>
+            <Trigger Property="IsMouseOver" Value="True">
+                <Setter Property="Background" Value="{DynamicResource Brush.Action.PrimaryHover}" />
+            </Trigger>
+            <Trigger Property="IsPressed" Value="True">
+                <Setter Property="Background" Value="{DynamicResource Brush.Action.PrimaryPressed}" />
+            </Trigger>
+            <Trigger Property="IsEnabled" Value="False">
+                <Setter Property="Background" Value="{DynamicResource Brush.Action.PrimaryDisabled}" />
+                <Setter Property="Foreground" Value="{DynamicResource Brush.Text.Disabled}" />
+            </Trigger>
+        </Style.Triggers>
+    </Style>
+
+    <Style x:Key="Style.Button.Secondary" TargetType="{x:Type Button}" BasedOn="{StaticResource Style.Button.Base}">
+        <Setter Property="Background" Value="{DynamicResource Brush.Background.Surface}" />
+        <Setter Property="Foreground" Value="{DynamicResource Brush.Text.Primary}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource Brush.Border.Default}" />
+        <Setter Property="BorderThickness" Value="{StaticResource Button.BorderThickness.Standard}" />
+        <Style.Triggers>
+            <Trigger Property="IsMouseOver" Value="True">
+                <Setter Property="Background" Value="{DynamicResource Brush.Action.SecondaryHover}" />
+            </Trigger>
+            <Trigger Property="IsPressed" Value="True">
+                <Setter Property="Background" Value="{DynamicResource Brush.Action.SecondaryPressed}" />
+            </Trigger>
+            <Trigger Property="IsEnabled" Value="False">
+                <Setter Property="Background" Value="{DynamicResource Brush.Background.Surface}" />
+                <Setter Property="Foreground" Value="{DynamicResource Brush.Text.Disabled}" />
+                <Setter Property="BorderBrush" Value="{DynamicResource Brush.Border.Subtle}" />
+            </Trigger>
+        </Style.Triggers>
+    </Style>
+
+    <Style x:Key="Style.Button.Icon" TargetType="{x:Type Button}" BasedOn="{StaticResource Style.Button.Secondary}">
+        <Setter Property="Width" Value="32" />
+        <Setter Property="MinWidth" Value="32" />
+        <Setter Property="Height" Value="32" />
+        <Setter Property="Padding" Value="0" />
+        <Style.Triggers>
+            <Trigger Property="IsPressed" Value="True">
+                <Setter Property="Background" Value="{DynamicResource Brush.Action.IconActive}" />
+                <Setter Property="BorderBrush" Value="{DynamicResource Brush.Action.Primary}" />
+            </Trigger>
+        </Style.Triggers>
+    </Style>
+
+    <Style x:Key="Style.IconButton.Mini" TargetType="{x:Type Button}" BasedOn="{StaticResource Style.Button.Secondary}">
+        <Setter Property="Width" Value="20" />
+        <Setter Property="MinWidth" Value="20" />
+        <Setter Property="Height" Value="20" />
+        <Setter Property="Padding" Value="0" />
+        <Setter Property="Tag" Value="{StaticResource Button.CornerRadius.Compact}" />
+    </Style>
+
+    <Style x:Key="Style.Button.Primary.Compact" TargetType="{x:Type Button}" BasedOn="{StaticResource Style.Button.Primary}">
+        <Setter Property="Height" Value="{StaticResource Button.Height.Compact}" />
+        <Setter Property="FontSize" Value="{StaticResource Button.FontSize.Compact}" />
+        <Setter Property="Tag" Value="{StaticResource Button.CornerRadius.Compact}" />
+    </Style>
+
+    <Style x:Key="Style.Button.Primary.Large" TargetType="{x:Type Button}" BasedOn="{StaticResource Style.Button.Primary}">
+        <Setter Property="Height" Value="{StaticResource Button.Height.Large}" />
+        <Setter Property="FontSize" Value="{StaticResource Button.FontSize.Large}" />
+        <Setter Property="Tag" Value="{StaticResource Button.CornerRadius.Large}" />
+    </Style>
+
+    <Style x:Key="Style.Button.Secondary.Compact" TargetType="{x:Type Button}" BasedOn="{StaticResource Style.Button.Secondary}">
+        <Setter Property="Height" Value="{StaticResource Button.Height.Compact}" />
+        <Setter Property="FontSize" Value="{StaticResource Button.FontSize.Compact}" />
+        <Setter Property="Tag" Value="{StaticResource Button.CornerRadius.Compact}" />
+    </Style>
+
+    <Style x:Key="Style.Button.Split.PrimaryMain" TargetType="{x:Type Button}" BasedOn="{StaticResource Style.Button.Primary}">
+        <Setter Property="Width" Value="60" />
+        <Setter Property="MinWidth" Value="60" />
+        <Setter Property="Padding" Value="0" />
+        <Setter Property="Tag" Value="{StaticResource Button.Split.MainCornerRadius}" />
+    </Style>
+
+    <Style x:Key="Style.Button.Split.PrimaryDropdown" TargetType="{x:Type Button}" BasedOn="{StaticResource Style.Button.Primary}">
+        <Setter Property="Width" Value="28" />
+        <Setter Property="MinWidth" Value="28" />
+        <Setter Property="Height" Value="{StaticResource Button.Height.Default}" />
+        <Setter Property="Padding" Value="0" />
+        <Setter Property="BorderBrush" Value="{DynamicResource Brush.Action.PrimaryHover}" />
+        <Setter Property="BorderThickness" Value="1,0,0,0" />
+        <Setter Property="Tag" Value="{StaticResource Button.Split.DropdownCornerRadius}" />
+    </Style>
+
+    <Style x:Key="Button.Primary" TargetType="{x:Type Button}" BasedOn="{StaticResource Style.Button.Primary}" />
+    <Style x:Key="Button.Primary.Compact" TargetType="{x:Type Button}" BasedOn="{StaticResource Style.Button.Primary.Compact}" />
+    <Style x:Key="Button.Primary.Large" TargetType="{x:Type Button}" BasedOn="{StaticResource Style.Button.Primary.Large}" />
+    <Style x:Key="Button.Secondary" TargetType="{x:Type Button}" BasedOn="{StaticResource Style.Button.Secondary}" />
+    <Style x:Key="Button.Secondary.Compact" TargetType="{x:Type Button}" BasedOn="{StaticResource Style.Button.Secondary.Compact}" />
+    <Style x:Key="Button.Icon" TargetType="{x:Type Button}" BasedOn="{StaticResource Style.Button.Icon}" />
+    <Style x:Key="Button.Icon.Mini" TargetType="{x:Type Button}" BasedOn="{StaticResource Style.IconButton.Mini}" />
+    <Style x:Key="Button.Split.PrimaryMain" TargetType="{x:Type Button}" BasedOn="{StaticResource Style.Button.Split.PrimaryMain}" />
+    <Style x:Key="Button.Split.PrimaryDropdown" TargetType="{x:Type Button}" BasedOn="{StaticResource Style.Button.Split.PrimaryDropdown}" />
+</ResourceDictionary>

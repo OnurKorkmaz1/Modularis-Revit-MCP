@@ -1,0 +1,10 @@
+﻿{
+"schemaVersion": 1,
+"moduleId": "core",
+"name": "Modularis CORE",
+"version": "1.0.0",
+"channel": "beta",
+"supportedRevitVersions": [2026],
+"architecture": "x64",
+"installerId": "ModularisCore"
+}
